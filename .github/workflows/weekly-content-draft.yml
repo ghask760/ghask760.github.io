@@ -4,6 +4,8 @@ on:
   schedule:
     # Mondays, 08:00 Prague during summer time and 07:00 during winter time.
     - cron: "0 6 * * 1"
+    # Thursday editions, 07:00 Prague in December.
+    - cron: "0 6 * * 4"
   workflow_dispatch:
 
 permissions:
