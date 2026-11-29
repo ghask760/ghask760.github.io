@@ -151,6 +151,16 @@
       "description": "DORA is financial-sector regulation, but its approach to ICT third-party risk offers useful lessons for many organizations."
     },
     {
+      "publish_date": "2026-12-03",
+      "title": "Beyond Cyber Ratings: How AI-Driven Supplier Restructuring Creates Hidden Operational Risks",
+      "slug": "ai-driven-supplier-restructuring.html",
+      "source": "2026-12-03-ai-driven-supplier-restructuring.html",
+      "category": "AI & Supplier Risk",
+      "month": "December 2026",
+      "read_time": "5 min read",
+      "description": "Why organizational change at technology suppliers deserves the same scrutiny as technical vulnerabilities."
+    },
+    {
       "publish_date": "2026-12-07",
       "title": "Designing a Lightweight TPRM Operating Model",
       "slug": "designing-lightweight-tprm-operating-model.html",
@@ -161,6 +171,16 @@
       "description": "How to design a lightweight third-party risk operating model with clear roles, cadence, evidence, escalation, and reporting."
     },
     {
+      "publish_date": "2026-12-10",
+      "title": "Beyond Cybersecurity Ratings: Why the AI Investment Boom Is Creating a New Category of Third-Party Risk",
+      "slug": "ai-investment-third-party-risk.html",
+      "source": "2026-12-10-ai-investment-third-party-risk.html",
+      "category": "Financial Resilience",
+      "month": "December 2026",
+      "read_time": "5 min read",
+      "description": "How capital intensity, funding dependencies and shared infrastructure can change supplier resilience."
+    },
+    {
       "publish_date": "2026-12-14",
       "title": "The Case for a Simpler Supply Chain Risk Platform",
       "slug": "case-for-simpler-supply-chain-risk-platform.html",
@@ -169,6 +189,16 @@
       "month": "December 2026",
       "read_time": "10 min read",
       "description": "Why supply chain risk teams need simpler tools that turn supplier data into action rather than more administrative burden."
+    },
+    {
+      "publish_date": "2026-12-17",
+      "title": "Beyond Cyber Incidents: Why Critical Supplier Monitoring Must Include Physical Infrastructure and Regulatory Risk",
+      "slug": "physical-infrastructure-regulatory-supplier-risk.html",
+      "source": "2026-12-17-physical-infrastructure-regulatory-supplier-risk.html",
+      "category": "Operational Resilience",
+      "month": "December 2026",
+      "read_time": "5 min read",
+      "description": "How physical infrastructure, jurisdiction and regulatory events translate into critical service disruption."
     },
     {
       "publish_date": "2026-12-21",
