@@ -1,6 +1,81 @@
 {
   "days": [
     {
+      "date": "2026-11-29",
+      "generated_at": "2026-11-29T07:21:05+01:00",
+      "incidents": [
+        {
+          "title": "Drupal core site-takeover vulnerability (CVE-2026-136716) under active exploitation",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Drupal warned of a highly critical core vulnerability (CVE-2026-136716) that is being exploited in the wild, with attackers taking over unpatched sites and evidence that an earlier installer patch left some sites vulnerable.",
+          "why_it_matters": "Compromised Drupal sites can be used to stage supply-chain malware, deface or steal data, and pivot into customer environments — critical for organizations that host customer-facing sites or depend on third-party Drupal providers.",
+          "hot_fix": [
+            "Identify and patch all Drupal instances to the latest core/installer fixes",
+            "Recheck installer states and reapply secure installation steps where required",
+            "Scan for unauthorized access and signs of takeover (webshells, new admin users)"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html"
+            }
+          ]
+        },
+        {
+          "title": "Unpatched Cacti zero-day with public PoC allows unauthenticated RCE",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "A zero-day in the Cacti network monitoring platform was publicly disclosed with a proof-of-concept that enables unauthenticated remote code execution, including a tracked exploit path from guest access to command execution.",
+          "why_it_matters": "Cacti is used for monitoring across many enterprises; unauthenticated RCE with public PoC greatly increases likelihood of mass exploitation and supply-chain impact on dependent services.",
+          "hot_fix": [
+            "Isolate or block external access to Cacti instances immediately",
+            "Apply vendor patches or disable vulnerable functionality when available",
+            "Monitor logs and forensic indicators for unauthorized command execution"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html"
+            }
+          ]
+        },
+        {
+          "title": "pCloud Pass password manager hacked; user emails exposed and unknown-device logins observed",
+          "category": "Data breach",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "pCloud Pass confirmed a cyberattack that was contained; a small number of user email addresses were exposed and users reported unknown devices connected to accounts despite 2FA.",
+          "why_it_matters": "Compromise of a password-manager vendor risks credential exposure and downstream account takeover for customers and third parties relying on it for secrets management.",
+          "hot_fix": [
+            "Force sign-outs and require reauthentication for all pCloud Pass users",
+            "Rotate any credentials or recovery secrets stored in affected managers",
+            "Review 2FA/authorized-device logs and monitor for suspicious access"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "generated_at": "2026-11-28T07:21:50+01:00",
       "incidents": [
