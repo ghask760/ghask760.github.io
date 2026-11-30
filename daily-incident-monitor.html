@@ -434,7 +434,7 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last updated</strong>
-      <span id="last-updated">29 Nov 2026</span>
+      <span id="last-updated">30 Nov 2026</span>
     </div>
     <div class="status-cell">
       <strong>Cadence</strong>
@@ -454,6 +454,35 @@
     <div class="section-label">Automated Daily Entries</div>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>30 Nov 2026</span>
+          <span>1 incident</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Two-source corroborated</span>
+          </div>
+          <h3>Report: US Air Force Cloud One platform breached; critical parts reportedly not impacted</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> Reports indicate threat actors gained access to the US Air Force Cloud One computing platform; public reporting notes the incident is under investigation and that critical parts of the platform were not impacted, per available reporting.</p>
+            <p><strong>Why it matters:</strong> A compromise of a government cloud platform underscores risks from third-party cloud providers and shared infrastructure; organizations using the same vendor or tooling should assume potential exposure until investigations confirm scope.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Confirm whether your tenancy or integrations use the affected Cloud One components</li>
+            <li>Review and rotate cloud credentials, keys, and service principals tied to Cloud One</li>
+            <li>Audit access logs and look for anomalous activity tied to the timeframe</li>
+            <li>Follow vendor and US government guidance and await IOC/impact notices</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/" rel="noopener" target="_blank">SecurityWeek</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>29 Nov 2026</span>
@@ -5843,58 +5872,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://www.securityweek.com/mckesson-confirms-data-breach-as-attacker-deadline-looms/" rel="noopener" target="_blank">SecurityWeek</a> <a href="https://www.theregister.com/cyber-crime/2026/08/31/healthcare_cyberattacks_hit_pacemakers_and_millions_of_patient_records/5293537" rel="noopener" target="_blank">The Register</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>31 Aug 2026</span>
-          <span>2 incidents</span>
-        </div>
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>Data breach</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>FulcrumSec claims theft of 86 GB from Manchester Airports Group</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> A threat actor (FulcrumSec) claims to have stolen 86 GB of passenger and booking data from Manchester Airports Group; independent validation of at least one traveller record and sample data was reported beyond MAG&#x27;s initial disclosure.</p>
-            <p><strong>Why it matters:</strong> Exfiltration of customer travel and booking data raises regulatory, notification, and fraud risks for MAG and its downstream partners; procurement and TPRM teams should assume broader compromise until scope is confirmed.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Confirm breach scope with MAG/PSIRT and preserve evidence</li>
-            <li>Disconnect affected systems and collect forensic logs</li>
-            <li>Notify regulators and impacted customers per legal requirements</li>
-            <li>Search for lateral activity and indicators of compromise across partner integrations</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/fulcrumsec-claims-manchester-airports-hack-theft-of-86-gb-of-data/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/in-other-news-log4j-rce-scare-minimus-shutdown-iranian-hacker-sanctions/" rel="noopener" target="_blank">SecurityWeek (In Other News roundup)</a></div>
-        </article>
-
-        <article class="incident-card severity-medium">
-          <div class="incident-meta">
-            <span>Medium</span>
-            <span>Data breach</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>Rhysida claims 5+ TB exfiltration from Berlin state network; city refuses to pay</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> An extortion group (Rhysida) claims to have exfiltrated over 5 TB of data including personal information and credentials from Berlin&#x27;s state administrative network; officials say they will not pay and forensic work found additional data outflows in a transport/environment department.</p>
-            <p><strong>Why it matters:</strong> Large-scale public-sector data exfiltration and extortion can trigger multi-agency response, regulatory obligations, and third-party risk for vendors and contractors handling municipal data.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Engage incident response and forensic services to validate claims and scope</li>
-            <li>Rotate credentials and secrets for affected systems and service accounts</li>
-            <li>Contain impacted systems, preserve evidence, and notify relevant agencies</li>
-            <li>Review vendor/third-party access logs and contracts for exposure</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/08/berlin-refuses-to-pay-hackers-who-stole.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/berlin-wont-pay-extortion-group-claiming-data-theft/" rel="noopener" target="_blank">SecurityWeek</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->
