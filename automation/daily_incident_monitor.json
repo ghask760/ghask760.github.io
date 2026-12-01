@@ -1,6 +1,58 @@
 {
   "days": [
     {
+      "date": "2026-12-01",
+      "generated_at": "2026-12-01T07:21:16+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds Rejetto HFS and TYPO3 flaws to Known Exploited Vulnerabilities catalog",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "CISA added CVE-2026-61500 (Rejetto HTTP File Server PRNG weakness) and CVE-2026-125160 (TYPO3 information disclosure) to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Active exploitation elevates priority for organizations and vendors; federal agencies are required to prioritize remediation under BOD 26-04. Unpatched instances may be used to gain access or move laterally within supplier ecosystems.",
+          "hot_fix": [
+            "Prioritize and apply vendor patches or mitigations immediately",
+            "Follow BOD 26-04 prioritization for affected assets and update inventories",
+            "Isolate or block access to vulnerable instances until remediated"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+            }
+          ]
+        },
+        {
+          "title": "easyDNS breach exposed customer personal data and stored AWS keys",
+          "category": "Data breach",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "easyDNS reported an unauthorized login to its AWS account; attackers stole some customers' personal information, stored AWS keys, and password hashes, and customers reported unauthorized use of their stored keys.",
+          "why_it_matters": "Third-party service providers that hold customer cloud credentials present a high risk to downstream customers — exposed AWS keys can enable cloud account compromise and escalate supplier-to-customer impact.",
+          "hot_fix": [
+            "Revoke/rotate any AWS keys stored with easyDNS immediately",
+            "Require affected customers to rotate credentials and reset passwords",
+            "Audit easyDNS AWS account activity and customer access logs for misuse"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "generated_at": "2026-11-30T07:21:22+01:00",
       "incidents": [
