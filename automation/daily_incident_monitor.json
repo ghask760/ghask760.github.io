@@ -1,6 +1,35 @@
 {
   "days": [
     {
+      "date": "2026-12-02",
+      "generated_at": "2026-12-02T07:22:30+01:00",
+      "incidents": [
+        {
+          "title": "Canada's NEXCOL export-permit system breached; service taken offline temporarily",
+          "category": "Geopolitical supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Global Affairs Canada took the New Export Controls Online (NEXCOL) system offline after detecting unauthorized activity weekslong; the government says the incident involved an AI-enabled attack and restored the service after investigation.",
+          "why_it_matters": "NEXCOL processes military/strategic export permits — compromise risks unauthorized disclosures or manipulation of export-control decisions and creates regulatory and sanctions exposure for downstream partners and suppliers.",
+          "hot_fix": [
+            "Take affected export-control systems offline until integrity verified",
+            "Complete forensic investigation of unauthorized activity before restore",
+            "Review and harden AI-enabled automation access controls used on NEXCOL"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "generated_at": "2026-12-01T07:21:16+01:00",
       "incidents": [
