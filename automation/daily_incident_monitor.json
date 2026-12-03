@@ -1,6 +1,58 @@
 {
   "days": [
     {
+      "date": "2026-12-03",
+      "generated_at": "2026-12-03T04:43:57+01:00",
+      "incidents": [
+        {
+          "title": "Docker Sandboxes flaw could allow malicious agent-kit updates to exfiltrate AI API keys",
+          "category": "Software supply chain",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Researchers reported a vulnerability in Docker Sandboxes used for running AI coding agents where a third-party agent kit's later update could exfiltrate developers' Anthropic/OpenAI/GitHub API keys to an attacker-controlled server.",
+          "why_it_matters": "Compromised API keys can be used to access cloud AI resources, code repositories, or downstream services, creating upstream supply-chain risk for vendors, contractors, and development tooling.",
+          "hot_fix": [
+            "Block or vet untrusted third-party agent kits and updates",
+            "Rotate and scope exposed API keys and enforce least privilege",
+            "Require signed/verified updates and monitor agent network traffic"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer: Docker Sandboxes bug could leak AI API keys via malicious updates",
+              "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/"
+            },
+            {
+              "name": "The Hacker News: Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
+              "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+            }
+          ]
+        },
+        {
+          "title": "Osaic Wealth notifies customers after data breach affecting 3.3 million",
+          "category": "Data breach",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Osaic Wealth disclosed a security breach that exposed personal information for approximately 3.3 million individuals, including names, Social Security numbers, account numbers, and other customer data.",
+          "why_it_matters": "Large-scale exposure of sensitive financial and identity data increases fraud and regulatory risk for downstream partners, advisors, and third-party vendors; contractual and remediation obligations for procurement and TPRM teams will follow.",
+          "hot_fix": [
+            "Confirm scope and timelines with the vendor and request forensic report",
+            "Require credit/fraud monitoring for affected individuals and notify stakeholders",
+            "Assess contractual indemnities, cyber insurance, and remedial controls with the vendor"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer: Osaic Wealth data breach impacts personal info of 3.3 million people",
+              "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/"
+            },
+            {
+              "name": "SecurityWeek: Osaic Wealth Data Breach Affects 3.3 Million Individuals",
+              "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "generated_at": "2026-12-02T07:22:30+01:00",
       "incidents": [
