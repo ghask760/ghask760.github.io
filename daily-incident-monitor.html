@@ -434,7 +434,7 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last updated</strong>
-      <span id="last-updated">03 Dec 2026</span>
+      <span id="last-updated">04 Dec 2026</span>
     </div>
     <div class="status-cell">
       <strong>Cadence</strong>
@@ -454,6 +454,78 @@
     <div class="section-label">Automated Daily Entries</div>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>04 Dec 2026</span>
+          <span>3 incidents</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>Software supply chain</span>
+            <span>Primary source</span>
+          </div>
+          <h3>CISA adds Acronis Backup plugin CVE-2026-87887 to KEV — active exploitation</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added CVE-2026-87887 (Acronis Backup plugin for cPanel/WHM and Acronis Backup extension for Plesk for Linux) to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation.</p>
+            <p><strong>Why it matters:</strong> The plugin is used on hosting platforms; exploited instances can grant attackers control of hosted systems and pose high third‑party risk for customers and managed hosting providers. Federal agencies must prioritize remediation under BOD 26-04.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory internet-facing cPanel/WHM and Plesk instances for the Acronis plugin</li>
+            <li>Apply vendor updates or remove/disable the plugin immediately</li>
+            <li>Restrict management interface access and rotate affected credentials</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener" target="_blank">CISA</a> <a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener" target="_blank">The Hacker News</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>Data breach</span>
+            <span>Two-source corroborated</span>
+          </div>
+          <h3>Foxconn confirms server hack after extortion group claims data theft and $15M demand</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> Foxconn confirmed a server intrusion after the WhiteArmor extortion group claimed to have stolen recruitment and employee records and demanded $15 million.</p>
+            <p><strong>Why it matters:</strong> Foxconn is a major electronics supplier; confirmed data theft and extortion elevate third‑party risk for customers, human‑resources data exposure, and potential supply‑chain disruptions.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Request forensic scope and remediation report from Foxconn and confirm affected data types</li>
+            <li>Engage procurement, legal, and incident response to assess contractual and regulatory obligations</li>
+            <li>Monitor dark‑web/leak sites for posted data and require Foxconn to rotate compromised credentials</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/" rel="noopener" target="_blank">SecurityWeek</a> <a href="https://www.theregister.com/cyber-crime/2026/12/03/foxconn_confirms_cyberattack_as_extortion_crew_demands_15m/5314238" rel="noopener" target="_blank">The Register</a></div>
+        </article>
+
+        <article class="incident-card severity-medium">
+          <div class="incident-meta">
+            <span>Medium</span>
+            <span>Regulatory</span>
+            <span>Two-source corroborated</span>
+          </div>
+          <h3>UK plans ban on ransomware payments by public sector and critical national infrastructure providers</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> The UK announced that public sector organisations and critical national infrastructure providers will be banned from paying ransoms and will face mandatory incident reporting requirements.</p>
+            <p><strong>Why it matters:</strong> The policy changes affect procurement, incident response and insurance strategies for vendors and suppliers to UK public sector and CNI customers; organizations must update contracts and IR playbooks accordingly.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Review and update contracts and cyber insurance policies for ransom‑payment clauses</li>
+            <li>Revise incident response plans to reflect payment ban and mandatory reporting</li>
+            <li>Engage legal and procurement teams to confirm vendor obligations and alternative recovery options</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.theregister.com/security/2026/12/03/uk_tells_public_services_to_stop_paying_the_ransomware_racket/5314266" rel="noopener" target="_blank">The Register</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>03 Dec 2026</span>
@@ -5667,56 +5739,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/postgresql-fixes-12-year-old-logical.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/12-year-old-postgresql-vulnerability-enables-database-server-takeover/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>04 Sep 2026</span>
-          <span>2 incidents</span>
-        </div>
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>TPRM</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>SonicWall SMA1000 appliances actively attacked; CVE-2026-83548 added to CISA KEV</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> CISA added multiple actively exploited flaws to its Known Exploited Vulnerabilities catalog, including CVE-2026-83548 (an SSRF affecting SonicWall SMA1000 appliances); independent reporting indicates SMA1000 devices are under active attack.</p>
-            <p><strong>Why it matters:</strong> SMA1000 is a third-party VPN/remote-access appliance used by organizations; an unauthenticated, remotely exploitable flaw in these devices presents immediate compromise and lateral-movement risk for customers and downstream partners.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Identify and isolate internet-exposed SMA1000 appliances</li>
-            <li>Apply vendor patches or vendor-recommended mitigations immediately</li>
-            <li>Implement network-level protections and monitor for exploitation indicators listed by CISA</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html" rel="noopener" target="_blank">The Hacker News - CISA KEV additions</a> <a href="https://www.theregister.com/security/2026/09/02/sonicwalls-sma1000-boxes-under-active-attack-again/5293969" rel="noopener" target="_blank">The Register - SonicWall&#x27;s SMA1000 boxes under active attack again</a></div>
-        </article>
-
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>TPRM</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>Public PoC released for &#x27;FalconFlank&#x27; privilege-escalation in CrowdStrike Falcon sensor</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> A security researcher published a public proof‑of‑concept called &#x27;FalconFlank&#x27; that demonstrates a privilege escalation technique abusing CrowdStrike Falcon&#x27;s remediation for malicious Office macros in the sensor.</p>
-            <p><strong>Why it matters:</strong> CrowdStrike Falcon is a widely deployed endpoint security agent; a working PoC enabling local privilege escalation against the sensor increases risk of endpoint compromise and potential disablement or evasion of detection across customer fleets.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Review CrowdStrike advisory and apply any available sensor updates or mitigations</li>
-            <li>Restrict local administrative privileges and harden sensor management controls</li>
-            <li>Monitor EDR telemetry for indicators of FalconFlank exploitation and suspicious privilege escalations</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/researcher-releases-falconflank-poc.html" rel="noopener" target="_blank">The Hacker News - FalconFlank PoC</a> <a href="https://www.theregister.com/security/2026/09/03/prolific-microsoft-0-day-hunter-drops-crowdstrike-falcon-exploit-poc/5294318" rel="noopener" target="_blank">The Register - PoC dropped for CrowdStrike Falcon exploit</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->

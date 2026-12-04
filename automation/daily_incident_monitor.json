@@ -1,6 +1,81 @@
 {
   "days": [
     {
+      "date": "2026-12-04",
+      "generated_at": "2026-12-04T06:08:59+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds Acronis Backup plugin CVE-2026-87887 to KEV — active exploitation",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "CISA added CVE-2026-87887 (Acronis Backup plugin for cPanel/WHM and Acronis Backup extension for Plesk for Linux) to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation.",
+          "why_it_matters": "The plugin is used on hosting platforms; exploited instances can grant attackers control of hosted systems and pose high third‑party risk for customers and managed hosting providers. Federal agencies must prioritize remediation under BOD 26-04.",
+          "hot_fix": [
+            "Inventory internet-facing cPanel/WHM and Plesk instances for the Acronis plugin",
+            "Apply vendor updates or remove/disable the plugin immediately",
+            "Restrict management interface access and rotate affected credentials"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+            }
+          ]
+        },
+        {
+          "title": "Foxconn confirms server hack after extortion group claims data theft and $15M demand",
+          "category": "Data breach",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Foxconn confirmed a server intrusion after the WhiteArmor extortion group claimed to have stolen recruitment and employee records and demanded $15 million.",
+          "why_it_matters": "Foxconn is a major electronics supplier; confirmed data theft and extortion elevate third‑party risk for customers, human‑resources data exposure, and potential supply‑chain disruptions.",
+          "hot_fix": [
+            "Request forensic scope and remediation report from Foxconn and confirm affected data types",
+            "Engage procurement, legal, and incident response to assess contractual and regulatory obligations",
+            "Monitor dark‑web/leak sites for posted data and require Foxconn to rotate compromised credentials"
+          ],
+          "sources": [
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/cyber-crime/2026/12/03/foxconn_confirms_cyberattack_as_extortion_crew_demands_15m/5314238"
+            }
+          ]
+        },
+        {
+          "title": "UK plans ban on ransomware payments by public sector and critical national infrastructure providers",
+          "category": "Regulatory",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "The UK announced that public sector organisations and critical national infrastructure providers will be banned from paying ransoms and will face mandatory incident reporting requirements.",
+          "why_it_matters": "The policy changes affect procurement, incident response and insurance strategies for vendors and suppliers to UK public sector and CNI customers; organizations must update contracts and IR playbooks accordingly.",
+          "hot_fix": [
+            "Review and update contracts and cyber insurance policies for ransom‑payment clauses",
+            "Revise incident response plans to reflect payment ban and mandatory reporting",
+            "Engage legal and procurement teams to confirm vendor obligations and alternative recovery options"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/security/2026/12/03/uk_tells_public_services_to_stop_paying_the_ransomware_racket/5314266"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "generated_at": "2026-12-03T04:43:57+01:00",
       "incidents": [
