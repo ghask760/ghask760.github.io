@@ -1,6 +1,150 @@
 {
   "days": [
     {
+      "date": "2026-12-05",
+      "generated_at": "2026-12-05T07:21:47+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds PingIDM and Azure API Management flaws to KEV catalog",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "CISA added three actively exploited vulnerabilities (CVE-2026-80325, CVE-2026-80326 affecting Ping Identity PingIDM; CVE-2026-139934 affecting Microsoft Azure API Management) to its Known Exploited Vulnerabilities catalog.",
+          "why_it_matters": "These flaws are under active exploitation and federal agencies must prioritize remediation under BOD 26-04; organizations using PingIDM or Azure API Management should treat this as high-priority supply-chain risk for identity and API infrastructure.",
+          "hot_fix": [
+            "Inventory deployments of PingIDM and Azure API Management",
+            "Apply vendor patches or recommended mitigations immediately",
+            "Prioritize public-facing instances and monitor for exploitation indicators"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+            }
+          ]
+        },
+        {
+          "title": "JetBrains TeamCity flaw (CVE-2026-136858) exploited to hijack build agents",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Attackers are exploiting a critical TeamCity on-premises vulnerability (CVE-2026-136858) to impersonate and hijack build agents, intercepting builds assigned to the compromised agents.",
+          "why_it_matters": "Compromise of CI/CD build agents can allow insertion of malicious code into software artifacts and downstream supply chains; organizations using TeamCity must assume potential artifact integrity risk until remediated.",
+          "hot_fix": [
+            "Apply vendor TeamCity patch or workaround immediately",
+            "Validate and rebuild recent artifacts from known-good sources",
+            "Rotate service accounts, agent credentials and monitor build infrastructure"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+            }
+          ]
+        },
+        {
+          "title": "Previously patched Veeam critical flaws observed under active exploitation",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Two critical Veeam vulnerabilities that were patched in August are now being actively exploited, according to reporting and security center advisories.",
+          "why_it_matters": "Veeam is widely deployed for backups; active exploitation threatens backup integrity and business continuity, increasing supplier continuity and recovery risk for customers.",
+          "hot_fix": [
+            "Confirm Veeam deployments are updated to latest vendor fixes",
+            "Verify backup integrity and perform restore tests",
+            "Monitor backup servers and related network activity for IOCs"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/"
+            }
+          ]
+        },
+        {
+          "title": "OpenEMR vulnerabilities exploited to steal credentials",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Multiple vulnerabilities in the open-source OpenEMR electronic health records system were exploited within 24 hours of public disclosure to steal credentials.",
+          "why_it_matters": "OpenEMR compromises expose healthcare providers and downstream partners to credential theft and patient-data risk; organizations using or integrating with OpenEMR must assess exposure and containment.",
+          "hot_fix": [
+            "Apply OpenEMR security updates immediately",
+            "Reset and rotate credentials for affected accounts",
+            "Audit logs and systems integrated with OpenEMR for unauthorized access"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/"
+            }
+          ]
+        },
+        {
+          "title": "U.K. to ban ransomware payments by hospitals, schools and critical infrastructure",
+          "category": "Regulatory",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "The U.K. government announced plans to prohibit public sector entities and critical national infrastructure providers from paying ransomware ransoms and to require larger firms to report attacks under a National Cyber Action Plan.",
+          "why_it_matters": "TPRM, procurement and insurance teams must update incident response playbooks, supplier contracts and cyber insurance arrangements to reflect the ban and new reporting obligations.",
+          "hot_fix": [
+            "Review and update ransomware response and insurance policies",
+            "Amend supplier contracts and SLAs to reflect payment prohibition and reporting duties",
+            "Train incident response teams and senior leadership on new legal/operational constraints"
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/"
+            }
+          ]
+        },
+        {
+          "title": "GitHub commit history reveals long-running espionage command-and-control activity",
+          "category": "Software supply chain",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Analysts found GitHub commit history that exposed commands and repositories used as command-and-control for a multi-year espionage campaign (Operation ShadowCloud) targeting governments across multiple countries.",
+          "why_it_matters": "Public code hosting and commit histories can be abused for covert C2 and operational commands, posing supply-chain and third-party risk where organizations rely on public repositories or integrate unvetted code into operations.",
+          "hot_fix": [
+            "Audit and restrict use of public repositories in CI/CD and operational workflows",
+            "Implement repository-monitoring and anomaly detection for suspicious commits",
+            "Pin and verify third-party dependencies; enforce provenance checks"
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "generated_at": "2026-12-04T06:08:59+01:00",
       "incidents": [
