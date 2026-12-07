@@ -1,6 +1,35 @@
 {
   "days": [
     {
+      "date": "2026-12-07",
+      "generated_at": "2026-12-07T07:21:13+01:00",
+      "incidents": [
+        {
+          "title": "ARTEX LLM pentesting framework remains exposed; ArtexPot honeypot leverages ARTEX flaws",
+          "category": "Software supply chain",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Researchers observed thousands of publicly exposed ARTEX consoles despite the project's takedown; an open-source honeypot (ArtexPot) exploited ARTEX flaws to 'hack back' attacker infrastructure.",
+          "why_it_matters": "ARTEX has been linked to state-aligned intrusions; exposed consoles and tooling increase the risk of automated or supply-chain-style intrusions targeting development and cloud environments.",
+          "hot_fix": [
+            "Inventory and block any exposed ARTEX consoles or related services",
+            "Harden and monitor developer/CI tools and exposed endpoints",
+            "Update detection rules and block known ARTEX indicators"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "generated_at": "2026-12-06T07:21:32+01:00",
       "incidents": []

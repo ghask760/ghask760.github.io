@@ -434,7 +434,7 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last updated</strong>
-      <span id="last-updated">06 Dec 2026</span>
+      <span id="last-updated">07 Dec 2026</span>
     </div>
     <div class="status-cell">
       <strong>Cadence</strong>
@@ -454,6 +454,34 @@
     <div class="section-label">Automated Daily Entries</div>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>07 Dec 2026</span>
+          <span>1 incident</span>
+        </div>
+        <article class="incident-card severity-medium">
+          <div class="incident-meta">
+            <span>Medium</span>
+            <span>Software supply chain</span>
+            <span>Two-source corroborated</span>
+          </div>
+          <h3>ARTEX LLM pentesting framework remains exposed; ArtexPot honeypot leverages ARTEX flaws</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> Researchers observed thousands of publicly exposed ARTEX consoles despite the project&#x27;s takedown; an open-source honeypot (ArtexPot) exploited ARTEX flaws to &#x27;hack back&#x27; attacker infrastructure.</p>
+            <p><strong>Why it matters:</strong> ARTEX has been linked to state-aligned intrusions; exposed consoles and tooling increase the risk of automated or supply-chain-style intrusions targeting development and cloud environments.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory and block any exposed ARTEX consoles or related services</li>
+            <li>Harden and monitor developer/CI tools and exposed endpoints</li>
+            <li>Update detection rules and block known ARTEX indicators</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html" rel="noopener" target="_blank">The Hacker News</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>06 Dec 2026</span>
@@ -5733,20 +5761,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/openai-admits-it-didnt-disclose-rogue-ai-wiki-hijacking-incident/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/openai-agents-hijack-another-victim-website/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>07 Sep 2026</span>
-          <span>0 incidents</span>
-        </div>
-        <article class="incident-card empty-day">
-          <div class="incident-meta">
-            <span>No qualifying incidents</span>
-          </div>
-          <h3>No publishable TPRM or supply chain incident met the source-confidence threshold.</h3>
-          <p>The scan ran, but weakly sourced, duplicate, or low-relevance items were held back.</p>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->
