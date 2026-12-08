@@ -1,6 +1,150 @@
 {
   "days": [
     {
+      "date": "2026-12-08",
+      "generated_at": "2026-12-08T07:21:45+01:00",
+      "incidents": [
+        {
+          "title": "Microsoft warns of exploited Exchange zero-day targeting OWA sessions",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Microsoft published mitigations for a critical Exchange Server zero-day (CVE-2026-145693) exploited via specially crafted emails that run JavaScript in OWA sessions.",
+          "why_it_matters": "Active exploitation of on‑premises Exchange affects any organization relying on Exchange OWA; third‑party hosting, MSPs, and partners should confirm patch/mitigation status across customer environments.",
+          "hot_fix": [
+            "Apply vendor mitigations or workarounds from Microsoft immediately",
+            "Block or inspect suspicious inbound messages to OWA users",
+            "Validate mitigations across hosted/managed Exchange environments"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/"
+            }
+          ]
+        },
+        {
+          "title": "CISA/industry warnings: Azure API Management flaw (CVE-2026-139934) exploited and added to KEV",
+          "category": "Regulatory",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "An Azure API Management vulnerability (CVE-2026-139934) has been exploited to steal API credentials and was added to CISA's KEV listings; agencies were ordered to mitigate.",
+          "why_it_matters": "Exploitation can grant administrative API access and credential theft; organizations using Azure APIM or relying on partners/managed services should treat exposed APIM instances as high risk.",
+          "hot_fix": [
+            "Apply Microsoft/CISA mitigations and patches immediately",
+            "Rotate exposed API keys and credentials",
+            "Audit APIM admin operations and credential access"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/"
+            }
+          ]
+        },
+        {
+          "title": "NHN Cloud hypervisor breached via NVIDIA driver vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "NHN Cloud confirmed attackers compromised its infrastructure by exploiting flaws in NVIDIA GPU drivers, impacting the hypervisor and guest VM behavior.",
+          "why_it_matters": "Cloud provider hypervisor compromise risks tenant isolation, data exposure, and supply‑chain impact for customers using GPU‑backed cloud services; review reliance on affected provider services.",
+          "hot_fix": [
+            "Confirm provider incident scope and impacted customer list",
+            "Assume possible VM compromise; validate integrity and credentials",
+            "Apply provider-suggested mitigations and reduce GPU workload exposure"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/security/2026/12/08/koreas-national-ai-datacenter-cracked-through-an-insecure-nvidia-driver/5315179"
+            }
+          ]
+        },
+        {
+          "title": "HashiCorp GitHub compromise exposes bot account keys used to publish releases",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Attackers breached two HashiCorp bot accounts to run credential‑stealing workflows across 12 repositories (including Vault and major Terraform providers), likely obtaining release‑signing/publishing keys.",
+          "why_it_matters": "Compromise of release/publishing keys endangers software supply chain integrity—malicious builds or backdoored releases could propagate to downstream consumers and infrastructure.",
+          "hot_fix": [
+            "Revoke and rotate compromised keys and tokens immediately",
+            "Halt automated publishing workflows until integrity is verified",
+            "Audit recent releases and validate signatures/build artifacts"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969"
+            }
+          ]
+        },
+        {
+          "title": "NRG Energy subsidiary Direct Energy breached; customer info stolen",
+          "category": "Data breach",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "NRG Energy disclosed a data breach after attackers (claiming LockBit affiliation) stole personal information from its Direct Energy unit; the number of affected customers is unspecified.",
+          "why_it_matters": "Energy provider customer data exposure creates third‑party risk for partners, increases phishing/risk of fraud, and may affect contractual and regulatory obligations.",
+          "hot_fix": [
+            "Identify any integrations with Direct Energy and assess exposed data",
+            "Monitor for targeted phishing and credential misuse",
+            "Confirm NRG/Direct Energy mitigation and notify impacted stakeholders"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/"
+            }
+          ]
+        },
+        {
+          "title": "TeamViewer releases emergency patches for CVE chain allowing RCE",
+          "category": "Software supply chain",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "TeamViewer published security updates fixing a critical vulnerability chain (reported CVSS 10.0) that could allow remote code execution; vendor urged immediate patching.",
+          "why_it_matters": "TeamViewer is widely used for remote support; unpatched instances risk remote takeover of admin/support endpoints and potential lateral movement into managed environments.",
+          "hot_fix": [
+            "Apply TeamViewer security updates across all managed endpoints",
+            "Restrict TeamViewer access to approved consoles and networks",
+            "Review recent remote sessions for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/security/2026/12/07/max-severity-teamviewer-bug-chain-gives-attackers-rce-patch-now/5315077"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "generated_at": "2026-12-07T07:21:13+01:00",
       "incidents": [
