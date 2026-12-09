@@ -1,6 +1,35 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "generated_at": "2026-12-09T07:21:47+01:00",
+      "incidents": [
+        {
+          "title": "Siemens Industrial Edge affected by NGINX2Root and Java4Shell issues",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "CISA published Siemens advisories indicating Industrial Edge products are impacted by multiple vulnerabilities (NGINX2Root family and Java4Shell variants) and Siemens is preparing fixes with recommended mitigations.",
+          "why_it_matters": "Industrial Edge platforms are used to run vendor-supplied workloads at manufacturing sites; vulnerabilities enabling local root or remote code execution increase third-party operational risk and supply-chain exposure.",
+          "hot_fix": [
+            "Identify Industrial Edge installations and apply Siemens' released updates",
+            "Implement Siemens' interim mitigations (network controls, JVM restrictions, NGINX hardening)",
+            "Audit container/edge workloads for unauthorized persistence and rotate credentials"
+          ],
+          "sources": [
+            {
+              "name": "CISA - Siemens Industrial Edge advisory (NGINX2Root)",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06"
+            },
+            {
+              "name": "CISA - Siemens Industrial Edge Management Pro/Virtual (Java4Shell)",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "generated_at": "2026-12-08T07:21:45+01:00",
       "incidents": [
