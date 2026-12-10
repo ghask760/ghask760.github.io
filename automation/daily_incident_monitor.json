@@ -1,6 +1,35 @@
 {
   "days": [
     {
+      "date": "2026-12-10",
+      "generated_at": "2026-12-10T07:21:42+01:00",
+      "incidents": [
+        {
+          "title": "Critical ASP.NET 'NemesIIS' RCE (CVE-2026-142748) exploited in the wild",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "A critical unauthenticated remote code execution vulnerability in classic ASP.NET (tracked as CVE-2026-142748, 'NemesIIS') is being actively exploited within hours of disclosure against IIS/ASP.NET deployments.",
+          "why_it_matters": "Many enterprise and third-party web applications and gateways rely on IIS/ASP.NET; active exploitation means immediate attacker access and potential compromise of vendor-hosted or customer-facing applications.",
+          "hot_fix": [
+            "Apply Microsoft's patch for CVE-2026-142748 immediately",
+            "Identify and patch all IIS/ASP.NET servers (including third-party hosted instances)",
+            "Monitor web server logs and network for exploitation indicators"
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "generated_at": "2026-12-09T07:21:47+01:00",
       "incidents": [
