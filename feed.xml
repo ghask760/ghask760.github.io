@@ -5,7 +5,7 @@
     <link>https://gabrielhasik.com/</link>
     <description>Cybersecurity, third-party risk, supply chain security, AI governance, regulatory resilience, and monitoring briefings by Gabriel Hasik.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0200</lastBuildDate>
     <atom:link href="https://gabrielhasik.com/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>Third-Party Risk Intelligence Briefing - October 2026<item><title>Third-Party Risk Intelligence Briefing - November 2026</title><link>https://gabrielhasik.com/tprm-briefing-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>Connected refrigeration, NetScaler vulnerabilities, AI-assisted attacks and supplier resilience.</description></item>
 <item><title>Geopolitical Supply Chain Risks - November 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>China export control reprieve, Hormuz maritime risk and sanctions exposure.</description></item>
@@ -28,6 +28,14 @@
     </item>
 
     <!-- SCHEDULED_RSS_START -->
+    <item>
+      <title>Beyond Cybersecurity Ratings: Why the AI Investment Boom Is Creating a New Category of Third-Party Risk</title>
+      <link>https://gabrielhasik.com/ai-investment-third-party-risk.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/ai-investment-third-party-risk.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0200</pubDate>
+      <description>How capital intensity, funding dependencies and shared infrastructure can change supplier resilience.</description>
+    </item>
+
     <item>
       <title>Designing a Lightweight TPRM Operating Model</title>
       <link>https://gabrielhasik.com/designing-lightweight-tprm-operating-model.html</link>
