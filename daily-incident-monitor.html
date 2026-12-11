@@ -434,7 +434,7 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last updated</strong>
-      <span id="last-updated">10 Dec 2026</span>
+      <span id="last-updated">11 Dec 2026</span>
     </div>
     <div class="status-cell">
       <strong>Cadence</strong>
@@ -454,6 +454,78 @@
     <div class="section-label">Automated Daily Entries</div>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>11 Dec 2026</span>
+          <span>3 incidents</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>Software supply chain</span>
+            <span>Primary source</span>
+          </div>
+          <h3>NemesIIS (.NET/ASP.NET) critical RCE under active exploitation; Microsoft issues emergency patch</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> A critical code‑injection RCE (CVE-2026-142748, &#x27;NemesIIS&#x27;) in ASP.NET/.NET Framework is being actively exploited; Microsoft published out‑of‑band updates and CISA issued an urgent patching advisory.</p>
+            <p><strong>Why it matters:</strong> Unauthenticated RCE against IIS/ASP.NET can lead to data theft and service disruption across web‑facing applications; many enterprise and hosted apps use affected .NET versions.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Apply Microsoft&#x27;s out‑of‑band updates immediately</li>
+            <li>Inventory and isolate IIS/ASP.NET hosts until patched</li>
+            <li>Block exploit indicators and increase logging/IDS coverage</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching" rel="noopener" target="_blank">CISA</a> <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/" rel="noopener" target="_blank">SecurityWeek</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Primary source</span>
+          </div>
+          <h3>Fortinet FortiManager/FortiAnalyzer authentication bypass (CVE-2026-147577) exploited in the wild</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> A critical improper authentication vulnerability in FortiManager and FortiAnalyzer (CVE-2026-147577) is being exploited to gain unauthorized access to administrative appliances.</p>
+            <p><strong>Why it matters:</strong> Compromise of management appliances can enable network‑wide changes, credential theft, and lateral access to customer environments; Fortinet appliances are common third‑party assets.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Apply Fortinet security updates immediately</li>
+            <li>Isolate and audit management appliances for signs of compromise</li>
+            <li>Rotate admin credentials and MFA for appliance accounts</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA</a> <a href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html" rel="noopener" target="_blank">The Hacker News</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Primary source</span>
+          </div>
+          <h3>Palo Alto Networks PAN‑OS SAML signature validation flaw (CVE-2026-0342) actively targeted</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> A PAN‑OS improper signature validation vulnerability in the SAML authentication feature (CVE-2026-0342) is actively targeted by attackers, per vendor/CISA listings.</p>
+            <p><strong>Why it matters:</strong> Successful exploitation can disrupt firewall authentication and potentially allow unauthorized access or denial of service on enterprise perimeter controls.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Apply PAN‑OS patches per vendor guidance</li>
+            <li>Disable affected SAML features where feasible</li>
+            <li>Monitor firewall auth logs and unusual config changes</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA</a> <a href="https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html" rel="noopener" target="_blank">The Hacker News</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>10 Dec 2026</span>
@@ -5711,56 +5783,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/claude-used-to-automate-exploitation.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/anthropic-says-russian-hackers-used-claude-ai-to-automate-malware-evasion/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>11 Sep 2026</span>
-          <span>2 incidents</span>
-        </div>
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>Software supply chain</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>AI-driven campaign exploits PaperCut NG/MF; hundreds of instances compromised</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> A threat actor automated attacks with hundreds of AI agents to exploit recently disclosed PaperCut NG/MF vulnerabilities, compromising hundreds of customer instances (reports cite roughly 395–440 affected servers).</p>
-            <p><strong>Why it matters:</strong> PaperCut is widely deployed for print management; mass compromise of vendor software creates broad third‑party exposure across affected organizations and increases risk of data theft and lateral access.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Apply PaperCut emergency patches immediately</li>
-            <li>Isolate or block internet‑facing PaperCut servers until patched</li>
-            <li>Audit/reset PaperCut admin accounts and hunt for lateral activity</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-exploited-papercut-flaws-to-hack-395-organizations/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html" rel="noopener" target="_blank">The Hacker News</a></div>
-        </article>
-
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>TPRM</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>Cisco Secure FMC vulnerabilities (CVE-2026-20079) exploited by ransomware and state‑linked actors</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> Two recently patched vulnerabilities in Cisco Secure Firewall Management Center (FMC), including CVE-2026-20079, are being actively exploited by multiple clusters tied to ransomware and state‑sponsored activity.</p>
-            <p><strong>Why it matters:</strong> Exploitation of a network management product can provide attackers broad visibility/control across customer environments; affected organizations should treat FMC instances as high‑risk third‑party assets.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Install Cisco FMC patches immediately</li>
-            <li>Restrict FMC management access to trusted networks and VPNs</li>
-            <li>Monitor FMC logs and network telemetry for signs of compromise</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/cisco-fmc-flaws-exploited-by-ransomware-gang-state-sponsored-hackers/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/organizations-warned-of-cisco-secure-fmc-exploitation/" rel="noopener" target="_blank">SecurityWeek</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->

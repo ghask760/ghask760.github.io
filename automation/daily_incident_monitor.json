@@ -1,6 +1,93 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "generated_at": "2026-12-11T07:22:00+01:00",
+      "incidents": [
+        {
+          "title": "NemesIIS (.NET/ASP.NET) critical RCE under active exploitation; Microsoft issues emergency patch",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "A critical code‑injection RCE (CVE-2026-142748, 'NemesIIS') in ASP.NET/.NET Framework is being actively exploited; Microsoft published out‑of‑band updates and CISA issued an urgent patching advisory.",
+          "why_it_matters": "Unauthenticated RCE against IIS/ASP.NET can lead to data theft and service disruption across web‑facing applications; many enterprise and hosted apps use affected .NET versions.",
+          "hot_fix": [
+            "Apply Microsoft's out‑of‑band updates immediately",
+            "Inventory and isolate IIS/ASP.NET hosts until patched",
+            "Block exploit indicators and increase logging/IDS coverage"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/"
+            }
+          ]
+        },
+        {
+          "title": "Fortinet FortiManager/FortiAnalyzer authentication bypass (CVE-2026-147577) exploited in the wild",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "A critical improper authentication vulnerability in FortiManager and FortiAnalyzer (CVE-2026-147577) is being exploited to gain unauthorized access to administrative appliances.",
+          "why_it_matters": "Compromise of management appliances can enable network‑wide changes, credential theft, and lateral access to customer environments; Fortinet appliances are common third‑party assets.",
+          "hot_fix": [
+            "Apply Fortinet security updates immediately",
+            "Isolate and audit management appliances for signs of compromise",
+            "Rotate admin credentials and MFA for appliance accounts"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+            }
+          ]
+        },
+        {
+          "title": "Palo Alto Networks PAN‑OS SAML signature validation flaw (CVE-2026-0342) actively targeted",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "A PAN‑OS improper signature validation vulnerability in the SAML authentication feature (CVE-2026-0342) is actively targeted by attackers, per vendor/CISA listings.",
+          "why_it_matters": "Successful exploitation can disrupt firewall authentication and potentially allow unauthorized access or denial of service on enterprise perimeter controls.",
+          "hot_fix": [
+            "Apply PAN‑OS patches per vendor guidance",
+            "Disable affected SAML features where feasible",
+            "Monitor firewall auth logs and unusual config changes"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "generated_at": "2026-12-10T07:21:42+01:00",
       "incidents": [
