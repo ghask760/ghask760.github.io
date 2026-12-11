@@ -465,20 +465,20 @@
             <span>Software supply chain</span>
             <span>Primary source</span>
           </div>
-          <h3>NemesIIS (.NET/ASP.NET) critical RCE under active exploitation; Microsoft issues emergency patch</h3>
+          <h3>NemesIIS (CVE-2026-142748): active exploitation reported; Microsoft patched on December 8</h3>
           <div class="incident-body">
-            <p><strong>What happened:</strong> A critical code‑injection RCE (CVE-2026-142748, &#x27;NemesIIS&#x27;) in ASP.NET/.NET Framework is being actively exploited; Microsoft published out‑of‑band updates and CISA issued an urgent patching advisory.</p>
+            <p><strong>What happened:</strong> Microsoft released the .NET Framework security update for NemesIIS (CVE-2026-142748) on 8 December 2026. CERT-EU subsequently reported evidence of in-the-wild exploitation. The separate 10 December out-of-band IIS update addressed CVE-2026-105519, not NemesIIS.</p>
             <p><strong>Why it matters:</strong> Unauthenticated RCE against IIS/ASP.NET can lead to data theft and service disruption across web‑facing applications; many enterprise and hosted apps use affected .NET versions.</p>
             <div>
               <strong>Hot fix:</strong>
               <ol>
-            <li>Apply Microsoft&#x27;s out‑of‑band updates immediately</li>
+            <li>Apply the 8 December .NET Framework security update for CVE-2026-142748, prioritizing internet-facing IIS servers with affected ASP.NET deployments</li>
             <li>Inventory and isolate IIS/ASP.NET hosts until patched</li>
             <li>Block exploit indicators and increase logging/IDS coverage</li>
               </ol>
             </div>
           </div>
-          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching" rel="noopener" target="_blank">CISA</a> <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/" rel="noopener" target="_blank">SecurityWeek</a></div>
+          <div class="incident-sources">Sources: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener" target="_blank">Microsoft Security Response Center</a> <a href="https://cert.europa.eu/publications/security-advisories/2026-024" rel="noopener" target="_blank">CERT-EU</a></div>
         </article>
 
         <article class="incident-card severity-high">

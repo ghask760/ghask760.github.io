@@ -5,29 +5,25 @@
       "generated_at": "2026-12-11T07:22:00+01:00",
       "incidents": [
         {
-          "title": "NemesIIS (.NET/ASP.NET) critical RCE under active exploitation; Microsoft issues emergency patch",
+          "title": "NemesIIS (CVE-2026-142748): active exploitation reported; Microsoft patched on December 8",
           "category": "Software supply chain",
           "severity": "High",
           "confidence": "Primary source",
-          "what_happened": "A critical code‑injection RCE (CVE-2026-142748, 'NemesIIS') in ASP.NET/.NET Framework is being actively exploited; Microsoft published out‑of‑band updates and CISA issued an urgent patching advisory.",
+          "what_happened": "Microsoft released the .NET Framework security update for NemesIIS (CVE-2026-142748) on 8 December 2026. CERT-EU subsequently reported evidence of in-the-wild exploitation. The separate 10 December out-of-band IIS update addressed CVE-2026-105519, not NemesIIS.",
           "why_it_matters": "Unauthenticated RCE against IIS/ASP.NET can lead to data theft and service disruption across web‑facing applications; many enterprise and hosted apps use affected .NET versions.",
           "hot_fix": [
-            "Apply Microsoft's out‑of‑band updates immediately",
+            "Apply the 8 December .NET Framework security update for CVE-2026-142748, prioritizing internet-facing IIS servers with affected ASP.NET deployments",
             "Inventory and isolate IIS/ASP.NET hosts until patched",
             "Block exploit indicators and increase logging/IDS coverage"
           ],
           "sources": [
             {
-              "name": "CISA",
-              "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching"
+              "name": "Microsoft Security Response Center",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
             },
             {
-              "name": "The Hacker News",
-              "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
-            },
-            {
-              "name": "SecurityWeek",
-              "url": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/"
+              "name": "CERT-EU",
+              "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
             }
           ]
         },
