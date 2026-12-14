@@ -32,7 +32,7 @@ TIMEZONE = ZoneInfo("Europe/Prague")
 INCIDENTS_START = "<!-- DAILY_INCIDENTS_START -->"
 INCIDENTS_END = "<!-- DAILY_INCIDENTS_END -->"
 
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-5-mini")
+MODEL = os.environ.get("OPENAI_MODEL", "gpt-6.1-terra")
 MAX_CANDIDATES = int(os.environ.get("DAILY_MONITOR_MAX_CANDIDATES", "35"))
 MAX_ITEMS_PER_FEED = int(os.environ.get("DAILY_MONITOR_MAX_ITEMS_PER_FEED", "12"))
 MAX_PUBLISHED = int(os.environ.get("DAILY_MONITOR_MAX_PUBLISHED", "8"))
