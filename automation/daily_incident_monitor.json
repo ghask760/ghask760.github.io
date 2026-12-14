@@ -1,6 +1,58 @@
 {
   "days": [
     {
+      "date": "2026-12-14",
+      "generated_at": "2026-12-14T11:33:43+01:00",
+      "incidents": [
+        {
+          "title": "APEXX payment-provider breach affects airline customers",
+          "category": "Data breach",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "A breach at payment provider APEXX exposed information affecting more than 575,000 customers of three European airlines. Ryanair disclosed that approximately 500,000 of its passengers were affected.",
+          "why_it_matters": "The incident demonstrates downstream data exposure through a shared payment provider. Airlines and other customers should establish whether their information was affected.",
+          "hot_fix": [
+            "Ask APEXX to confirm exposure and scope",
+            "Review affected customer records and notification needs",
+            "Monitor provider remediation and communications"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/"
+            }
+          ]
+        },
+        {
+          "title": "Actively exploited Vite flaw used to deploy credential-stealing implant",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "CISA added Vite vulnerability CVE-2026-140097 to its known exploited vulnerabilities catalog. The Hacker News reports exploitation to deliver an implant designed to steal credentials and tokens associated with AI coding tools.",
+          "why_it_matters": "Teams using Vite should prioritize remediation and investigate potentially exposed development environments.",
+          "hot_fix": [
+            "Inventory Vite installations and update affected versions",
+            "Investigate affected systems for compromise",
+            "Rotate potentially exposed credentials and tokens"
+          ],
+          "sources": [
+            {
+              "name": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "generated_at": "2026-12-11T07:22:00+01:00",
       "incidents": [
