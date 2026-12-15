@@ -1,6 +1,81 @@
 {
   "days": [
     {
+      "date": "2026-12-15",
+      "generated_at": "2026-12-15T07:21:27+01:00",
+      "incidents": [
+        {
+          "title": "Microsoft 365 authentication flaw abused in brand-spoofing campaign",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Attackers exploited a Microsoft 365 flaw dubbed SoftSeal to send more than 10 million phishing emails impersonating over 100 brands and passing email authentication checks.",
+          "why_it_matters": "Email authentication checks alone may not identify these messages. Organizations should review exposure to the campaign and reinforce verification of sensitive requests.",
+          "hot_fix": [
+            "Review Microsoft guidance for SoftSeal",
+            "Hunt for suspicious brand-impersonation emails",
+            "Verify sensitive requests through a separate channel"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+            }
+          ]
+        },
+        {
+          "title": "Deloitte reports employee payroll data breach",
+          "category": "Data breach",
+          "severity": "Medium",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Deloitte is notifying employees after an attacker accessed payroll records in September. The records contained employee personal and financial information.",
+          "why_it_matters": "Organizations using Deloitte should assess supplier exposure without assuming client data was affected.",
+          "hot_fix": [
+            "Ask Deloitte for the scope and status of the incident",
+            "Confirm whether any organizational data was affected",
+            "Document supplier responses and follow-up actions"
+          ],
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+            },
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
+            }
+          ]
+        },
+        {
+          "title": "NemesIIS exploitation linked to US government server compromises",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Two-source corroborated",
+          "what_happened": "Researchers found evidence of US government server compromises involving the Microsoft NemesIIS flaw. Ransomware groups have also begun exploiting it.",
+          "why_it_matters": "Organizations should assess their own and critical suppliers' exposure to the actively exploited flaw.",
+          "hot_fix": [
+            "Inventory potentially affected Microsoft deployments",
+            "Prioritize Microsoft mitigation and update guidance",
+            "Investigate exposed servers for compromise"
+          ],
+          "sources": [
+            {
+              "name": "SecurityWeek",
+              "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+            },
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "generated_at": "2026-12-14T11:33:43+01:00",
       "incidents": [
