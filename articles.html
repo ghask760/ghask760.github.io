@@ -324,6 +324,22 @@
         text-align: center;
       }
     }
+
+    .reading-paths { margin-bottom: 2.25rem; }
+    .reading-paths h2,.archive-list-title { font-family: var(--serif, Georgia, serif); color: #f0e8dc; margin: 0 0 .75rem; }
+    .reading-paths-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+    .reading-paths-grid a { display: grid; align-content: start; gap: .3rem; padding: 1rem; color: #f0e8dc; text-decoration: none; border: 1px solid #513518; background: #1b1712; }
+    .reading-paths-grid a:hover { border-color: #e8a84c; }
+    .reading-paths-grid a strong { color: #e8a84c; }
+    .reading-paths-grid a span { font-size: .9rem; }
+    :focus-visible { outline: 2px solid #e8a84c; outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .reading-paths-grid { grid-template-columns: 1fr; }
+      nav { gap: .5rem; padding: .6rem 1rem; }
+      .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: .3rem .8rem; }
+      .nav-links a { font-size: .61rem; letter-spacing: .06em; }
+      .nav-logo { flex-shrink: 0; }
+    }
   </style>
 </head>
 
@@ -344,14 +360,23 @@
   <header class="archive-hero">
     <a class="back-link" href="index.html#blog">Back to Home</a>
     <div class="archive-label">Writing</div>
-    <h1 class="archive-title">An overview of the essays, notes, and field observations I’ve published so far.</h1>
+    <h1 class="archive-title">Essays and field notes</h1>
     <p class="archive-intro">
       Writing on cyber risk, third-party security, supply chain resilience, and the practical realities of making security work outside the slide deck.
     </p>
   </header>
 
   <main class="archive-wrap">
-    <section class="archive-grid">
+    <section class="reading-paths" aria-labelledby="reading-paths-title">
+      <h2 id="reading-paths-title">Where to start</h2>
+      <div class="reading-paths-grid">
+        <a href="tprm-briefing-december-2026.html#supplier-evidence"><strong>Respond to a supplier incident</strong><span>Ask for scope, patch evidence and a review of earlier exposure.</span></a>
+        <a href="minimum-viable-tprm-program-mid-sized-companies.html"><strong>Build a TPRM programme</strong><span>Start with critical suppliers, ownership and decisions.</span></a>
+        <a href="what-boards-need-to-know-third-party-cyber-risk.html"><strong>Brief leadership</strong><span>Explain dependencies, evidence gaps and decisions that need an owner.</span></a>
+      </div>
+    </section>
+    <h2 class="archive-list-title" id="all-articles">All articles</h2>
+    <section class="archive-grid" aria-labelledby="all-articles">
       <!-- SCHEDULED_POSTS_START -->
       <a class="archive-card" href="case-for-simpler-supply-chain-risk-platform.html">
         <div class="card-top">
@@ -708,41 +733,9 @@
       </a>
 
       <!--
-      <a class="archive-card" href="concentration-risk.html">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="card-cat">Risk</span>
-            <span class="card-date">November 2024</span>
-          </div>
-          <h2>Concentration Risk Isn’t Just a Finance Problem</h2>
-          <p>
-            When three vendors underpin half your critical processes, you don’t have a vendor programme — you have a single point of failure with good documentation.
-          </p>
-        </div>
-        <div class="card-footer">
-          <span>6 min read</span>
-          <span class="card-arrow">&rarr;</span>
-        </div>
-      </a>
       -->
 
       <!--
-      <a class="archive-card" href="vendor-dashboard.html">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="card-cat">Projects</span>
-            <span class="card-date">September 2024</span>
-          </div>
-          <h2>Building a Lightweight Vendor Intelligence Dashboard</h2>
-          <p>
-            A walkthrough of a tool built to aggregate threat intel, news, and breach data for a watchlist of third-party vendors.
-          </p>
-        </div>
-        <div class="card-footer">
-          <span>14 min read</span>
-          <span class="card-arrow">&rarr;</span>
-        </div>
-      </a>
       -->
 
     </section>

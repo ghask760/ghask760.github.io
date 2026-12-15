@@ -1,0 +1,66 @@
+(() => {
+  const panel = document.getElementById('incident-controls');
+  const search = document.getElementById('incident-search');
+  const archive = document.getElementById('incident-archive');
+  const status = document.getElementById('incident-status');
+  const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const corrections = new Map([
+    ['https://msrc.microsoft.com/update-guide/vulnerability/ADV260002', '15 Dec 2026: clarified that the reported volume was measured in Guardio’s own telemetry.'],
+    ['https://www.mass.gov/doc/2026-2229-deloitte-llp/download#page=1', '15 Dec 2026: linked the original filing and clarified that it does not establish client impact.']
+  ]);
+  const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[‐‑–—−]/g, '-').toLowerCase();
+  const day = value => {
+    const m = /^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/.exec(value.trim());
+    if (!m || !months.includes(m[2])) return NaN;
+    return Date.UTC(Number(m[3]), months.indexOf(m[2]), Number(m[1]));
+  };
+  if (!panel || !search || !archive || !status) return;
+  const blocks = [...document.querySelectorAll('.daily-feed .daily-block')].map(section => ({
+    section,
+    date: day(section.querySelector('.day-heading span')?.textContent ?? ''),
+    headingCount: section.querySelector('.day-heading span:nth-child(2)'),
+    entries: [...section.querySelectorAll('.incident-card')].map(article => {
+      const match = [...article.querySelectorAll('.incident-sources a')].find(a => corrections.has(a.getAttribute('href')));
+      if (match) {
+        const note = document.createElement('p');
+        note.className = 'incident-correction';
+        note.textContent = 'Editorial update: ' + corrections.get(match.getAttribute('href'));
+        article.append(note);
+      }
+      const evidence = article.querySelector('.incident-meta span:nth-child(3)');
+      if (evidence) {
+        evidence.setAttribute('aria-label', 'Evidence: ' + evidence.textContent);
+        evidence.title = 'Evidence: ' + evidence.textContent;
+      }
+      return {article, haystack:normalize(article.textContent)};
+    })
+  }));
+  const dates = blocks.map(block => block.date).filter(Number.isFinite);
+  const latest = dates.length ? Math.max(...dates) : NaN;
+  if (!Number.isFinite(latest)) return; // A format change should never hide the feed.
+  const cutoff = latest - 6 * 86400000;
+  const format = new Intl.DateTimeFormat('en-GB', {dateStyle:'medium',timeZone:'UTC'});
+  const render = () => {
+    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const block of blocks) {
+      const inRange = archive.checked || !Number.isFinite(block.date) || block.date >= cutoff;
+      let count = 0;
+      for (const {article, haystack} of block.entries) {
+        const visible = inRange && terms.every(term => haystack.includes(term));
+        article.hidden = !visible;
+        if (visible) count++;
+      }
+      block.section.hidden = count === 0;
+      if (block.headingCount) block.headingCount.textContent = count + (count === 1 ? ' incident' : ' incidents');
+      shown += count;
+    }
+    const scope = archive.checked ? 'full archive' : format.format(cutoff) + ' to ' + format.format(latest);
+    status.textContent = shown ? shown + (shown === 1 ? ' incident · ' : ' incidents · ') + scope :
+      'No matching incidents · ' + scope + (archive.checked ? '. Try a different search.' : '. Try the full archive.');
+  };
+  search.addEventListener('input', render);
+  archive.addEventListener('change', render);
+  render();
+  panel.hidden = false;
+})();
