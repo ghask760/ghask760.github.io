@@ -914,6 +914,16 @@
       section[id] { scroll-margin-top: 6rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fade-up { animation: none; } }
+    .case-intro { color: var(--text-mid); margin: .5rem 0 1.4rem; }
+    .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .case-card { min-width: 0; padding: clamp(1.05rem, 3vw, 1.75rem); background: var(--bg2); border: 1px solid var(--border); border-top: 2px solid var(--accent); }
+    .case-label { color: var(--accent2); font: 500 .72rem/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .case-card h3 { color: var(--text-hi); font: 700 clamp(1.25rem, 2.45vw, 1.8rem)/1.2 var(--serif); margin: .55rem 0 1rem; }
+    .case-card dt { color: var(--text-hi); font-weight: 500; margin: .7rem 0 .1rem; }
+    .case-card dd { color: var(--text); font-size: .95rem; line-height: 1.55; }
+    .other-projects { margin-top: 1.3rem; }
+    .other-projects summary { cursor: pointer; color: var(--accent2); width: fit-content; padding: .3rem 0; }
+    @media (max-width: 720px) { .case-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 
@@ -1085,37 +1095,41 @@
   <!-- -- PROJECTS -- -->
   <section id="projects">
     <div class="section-label">05 &mdash; Projects</div>
-    <h2 class="section-title">Where I've Made an Impact</h2>
+    <h2 class="section-title">Selected projects</h2>
+    <p class="case-intro">Two anonymised examples of how I work on regulatory and security programmes.</p>
 
-    <div class="projects-list">
+    <div class="case-grid">
+      <article class="case-card" aria-labelledby="case-nis2">
+        <p class="case-label">Energy sector · NIS2</p>
+        <h3 id="case-nis2">One assessment across overlapping frameworks</h3>
+        <dl>
+          <dt>Challenge</dt>
+          <dd>The client needed to assess NIS2 alongside existing security and assurance frameworks without repeating the same work for each one.</dd>
+          <dt>My role</dt>
+          <dd>I led the gap assessment, mapped overlapping requirements onto common controls, identified the data inputs and automated the assessment workflow.</dd>
+          <dt>What I delivered</dt>
+          <dd>A single assessment process that reuses common data and evidence and shows the remaining gaps for each framework.</dd>
+        </dl>
+      </article>
+      <article class="case-card" aria-labelledby="case-dora">
+        <p class="case-label">Digital finance · DORA</p>
+        <h3 id="case-dora">Assessing an EU entity on shared group systems</h3>
+        <dl>
+          <dt>Challenge</dt>
+          <dd>The EU operation needed to address DORA while relying on group systems outside the EU. It wanted to avoid duplicating assessments for controls already operated centrally.</dd>
+          <dt>My role</dt>
+          <dd>I assessed the DORA requirements and identified where existing group controls and data could support the EU assessment, and where the local team needed separate evidence.</dd>
+          <dt>What I delivered</dt>
+          <dd>A streamlined assessment workflow that distinguishes reusable group inputs from EU-specific requirements and evidence.</dd>
+        </dl>
+      </article>
+    </div>
+
+    <details class="other-projects">
+      <summary>Other project experience</summary>
+      <div class="projects-list">
       <div class="project-row">
         <div class="project-num">01</div>
-        <div class="project-body">
-          <h3>Energy Sector</h3>
-          <p>Led a NIS2 gap analysis, mapping regulatory requirements alongside ISO 27001, ISAE3402, and SOC2 to the organization's internal control environment &mdash; a critical step in understanding supply chain exposure.</p>
-        </div>
-        <div class="project-tags">
-          <span class="ptag">NIS2</span>
-          <span class="ptag">ISO 27001</span>
-          <span class="ptag">SOC2</span>
-        </div>
-      </div>
-
-      <div class="project-row">
-        <div class="project-num">02</div>
-        <div class="project-body">
-          <h3>Crypto &amp; Digital Finance</h3>
-          <p>Assessed DORA compliance for a cryptocurrency and digital finance company, focusing on operational resilience in a space where third-party dependencies are evolving faster than regulations.</p>
-        </div>
-        <div class="project-tags">
-          <span class="ptag">DORA</span>
-          <span class="ptag">Operational Resilience</span>
-          <span class="ptag">Third-Party Risk</span>
-        </div>
-      </div>
-
-      <div class="project-row">
-        <div class="project-num">03</div>
         <div class="project-body">
           <h3>Utilities</h3>
           <p>Performed a combined NIS2 and NIST gap analysis, advising on practical strategies to close compliance gaps across vendor-dependent infrastructure.</p>
@@ -1128,7 +1142,7 @@
       </div>
 
       <div class="project-row">
-        <div class="project-num">04</div>
+        <div class="project-num">02</div>
         <div class="project-body">
           <h3>Banking &amp; Financial Services</h3>
           <p>Oversaw the IT components of external financial statement audits, digging into access management, incident response, and change management processes &mdash; all areas where third-party risk often hides in plain sight.</p>
@@ -1141,7 +1155,7 @@
       </div>
 
       <div class="project-row">
-        <div class="project-num">05</div>
+        <div class="project-num">03</div>
         <div class="project-body">
           <h3>Export Banking</h3>
           <p>Conducted IT and SWIFT audits, revising internal policies that directly impact how third-party transactions and communications are secured.</p>
@@ -1154,7 +1168,7 @@
       </div>
 
       <div class="project-row">
-        <div class="project-num">06</div>
+        <div class="project-num">04</div>
         <div class="project-body">
           <h3>Retail</h3>
           <p>Developed and formalized IAM policies, strengthening the security posture across a supply chain that depends heavily on external partners and systems.</p>
@@ -1167,7 +1181,7 @@
       </div>
 
       <div class="project-row">
-        <div class="project-num">07</div>
+        <div class="project-num">05</div>
         <div class="project-body">
           <h3>Professional Services</h3>
           <p>Guided the implementation and certification of ISO 27001:2022, building a security management system designed to scale with third-party growth.</p>
@@ -1179,6 +1193,7 @@
         </div>
       </div>
     </div>
+    </details>
   </section>
 
   <!-- -- ABOUT -- -->
