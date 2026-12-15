@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBES9XC498">
+</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NBES9XC498');</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Third-Party Risk Intelligence Briefing - December 2026 | Gabriel Hasik</title>
+  <meta name="description" content="December TPRM briefing on supplier remediation, pre-fix exposure, trusted approvals, CRA reporting and predictive models."/>
+  <link rel="canonical" href="https://gabrielhasik.com/tprm-briefing-december-2026.html"/>
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Hasik Risk Briefings" href="https://gabrielhasik.com/feed.xml"/>
+  <meta property="og:type" content="article"/>
+<meta property="og:title" content="Third-Party Risk Intelligence Briefing - December 2026"/>
+<meta property="og:description" content="December TPRM briefing on supplier remediation, pre-fix exposure, trusted approvals, CRA reporting and predictive models."/>
+<meta property="og:url" content="https://gabrielhasik.com/tprm-briefing-december-2026.html"/>
+  <meta name="twitter:card" content="summary"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="monitoring-briefing.css"/>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html">G.<span>Hasik</span>
+</a>
+    <ul class="nav-links">
+<li>
+<a href="index.html#about">About</a>
+</li>
+<li>
+<a href="index.html#blog">Writing</a>
+</li>
+<li>
+<a class="active" href="monitoring.html">Monitoring</a>
+</li>
+<li>
+<a href="index.html#projects">Projects</a>
+</li>
+<li>
+<a href="index.html#contact">Contact</a>
+</li>
+</ul>
+  </nav>
+
+  <header class="hero">
+<div class="hero-grid">
+</div>
+<div class="hero-eyebrow">Third-Party Risk Intelligence Briefing · December 2026</div>
+<h1 class="hero-title">A supplier fix is not incident closure</h1>
+<p class="hero-text">An emergency update answers whether a weakness has been addressed. It does not answer which services were exposed beforehand, what happened during that window, or whether the business could continue if the supplier had to restrict access.</p>
+<div class="hero-meta">
+<span class="tag accent">Cut-off: 15 December 2026</span>
+<span class="tag">Monthly intelligence</span>
+<span class="tag">7 / 30 / 90 day actions</span>
+</div>
+</header>
+<main>
+<section>
+<div class="section-label">01 — Executive Snapshot</div>
+<h2 class="section-title">What changed since November</h2>
+<p class="section-intro">Selected developments since the 15 November briefing, through 15 December 2026. This is a December-to-date assessment, not a full-month or exhaustive retrospective. <a href="tprm-briefing-november-2026.html">Read the November edition</a>.</p>
+<div class="summary-grid"><div class="panel"><h3>Analyst view</h3><p>For each critical dependency, require separate answers: Was this deployment affected? Was it remediated? Was the period before remediation investigated? Apply the same discipline to a cloud email service, a managed gateway, or a predictive model. Define which evidence is sufficient, who can accept uncertainty, and how the business continues while evidence is missing.</p></div><div class="panel"><h3>Changes and continuity</h3><ul class="signal-list"><li>New: December advisories put patch coverage, failover environments and retrospective investigation back on the agenda.</li>
+<li>New: SoftSeal puts the focus on independent verification at the point of approval.</li>
+<li>Carry-forward: the CRA conformity FAQ helps with preparation but does not reset reporting. NIST’s predictive-model draft offers a way to test an emerging supplier dependency.</li></ul></div></div>
+</section>
+<section>
+<div class="section-label">02 — Priority Signals</div>
+<h2 class="section-title">Evidence, implications and decisions</h2>
+<div class="briefing-stack"><article class="briefing-card critical">
+<div class="briefing-meta"><span class="pill critical">Critical</span><span class="pill">Managed infrastructure</span><span class="pill">Exposure review</span></div>
+<h3>Close the exposure window, not just the ticket</h3>
+<p><strong>Evidence.</strong> CERT-EU distinguishes Microsoft’s 8 December .NET Framework and HTTP.sys updates from its separate 10 December out-of-band IIS update. Other December advisories cover Cisco Secure Email Gateway and F5 BIG-IP Access Policy Manager with a configured VDI profile. CERT-EU says Cisco had deployed a corrected anti-spam engine for Secure Email Cloud customers.</p>
+<p><strong>Analytical implication.</strong> These are distinct issues, not evidence of a shared campaign or of compromise at a named supplier. A hosted service may be protected while a separately managed appliance serving one customer remains in scope. A patch confirmation limited to production can miss a standby environment.</p>
+<div class="detail-grid"><div class="detail-item"><span class="label">Evidence to retain</span><div class="value">Affected service or configuration, remediation timestamp, investigation window, coverage gaps and interim controls.</div></div></div>
+<div class="action-box"><h4>Recommended actions</h4><ol><li>Ask for deployment scope, including standby and recovery systems. If a cloud provider cannot disclose asset-level details, request a service-scope statement and the limits of its retrospective review.</li>
+<li>Keep remediation and exposure review as separate closure criteria. If telemetry is missing, record what cannot be determined, assign an owner, and agree when residual risk must be accepted or escalated.</li></ol></div>
+<div class="source-row">Primary sources: <a href="https://www.cert.europa.eu/publications/security-advisories/2026-024">CERT-EU: Microsoft IIS, .NET Framework and HTTP.sys</a> · <a href="https://cert.europa.eu/publications/security-advisories/2026-025">CERT-EU: F5 BIG-IP APM</a> · <a href="https://cert.europa.eu/publications/security-advisories/2026-026/">CERT-EU: Cisco Secure Email Gateway</a></div>
+</article>
+<article class="briefing-card high">
+<div class="briefing-meta"><span class="pill high">High</span><span class="pill">Supplier identity</span><span class="pill">Email assurance</span></div>
+<h3>Verify the request, not just the sender</h3>
+<p><strong>Evidence.</strong> Guardio Labs reported observing more than 50,000 phishing emails tied to SoftSeal in its own telemetry. Guardio extrapolated wider reach; the observed sample is not a global count. Microsoft issued advisory ADV260002.</p>
+<p><strong>Analytical implication.</strong> An apparently authentic message cannot authorize a change of supplier bank details, a request to release sensitive records or creation of an administrator. The useful control is independent verification at the point of action.</p>
+<div class="detail-grid"><div class="detail-item"><span class="label">Evidence to retain</span><div class="value">Previously verified contact path, documented confirmation and distinct approver.</div></div></div>
+<div class="action-box"><h4>Recommended actions</h4><ol><li>Sample one recent supplier bank-detail change. Ask who stopped the payment and verified the change independently.</li>
+<li>Test whether staff can pause a sensitive action if the designated contact is unavailable. Use a known channel, not a number supplied in the request.</li></ol></div>
+<div class="source-row">Primary sources: <a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands">Guardio Labs: SoftSeal</a> · <a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002">Microsoft: ADV260002</a></div>
+</article>
+<article class="briefing-card high">
+<div class="briefing-meta"><span class="pill high">High</span><span class="pill">CRA</span><span class="pill">Product governance</span></div>
+<h3>Keep conformity and reporting separate</h3>
+<p><strong>Evidence.</strong> The European Commission published a conformity-assessment FAQ on 11 December. This is implementation guidance, not a fresh reporting deadline. Article 14 reporting has applied to covered manufacturer events since 11 September 2026; the main CRA application date is 11 December 2027.</p>
+<p><strong>Analytical implication.</strong> A supplier working on conformity can already have to assess and report qualifying events. Regulatory reporting evidence also does not tell you when the supplier informed affected customers.</p>
+<div class="detail-grid"><div class="detail-item"><span class="label">Evidence to retain</span><div class="value">Named product family and supplier role; notification handoff, timestamps and escalation owner.</div></div></div>
+<div class="action-box"><h4>Recommended actions</h4><ol><li>Map one critical product family to its supplier role and conformity route.</li>
+<li>Exercise the supplier-to-customer notification path separately from reporting to authorities. Capture timestamps and a backup contact.</li></ol></div>
+<div class="source-row">Primary sources: <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">European Commission: conformity-assessment FAQ</a> · <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">European Commission: CRA reporting</a></div>
+</article>
+<article class="briefing-card watch">
+<div class="briefing-meta"><span class="pill watch">Watch</span><span class="pill">Predictive models</span><span class="pill">Data dependency</span></div>
+<h3>Design the fallback before the feed fails</h3>
+<p><strong>Evidence.</strong> NIST released IR 8605A as an initial public draft on 11 December. It proposes a starting set of SP 800-53 controls for predictive systems. It is not a new obligation, a final standard or general chatbot guidance.</p>
+<p><strong>Analytical implication.</strong> When a supplier feed goes stale, a score can still look current. The relevant decision is which transactions can continue, which must be held, and how long the service can operate manually.</p>
+<div class="detail-grid"><div class="detail-item"><span class="label">Evidence to retain</span><div class="value">Data freshness threshold, manual fallback capacity, decision owner and criteria for safe recovery.</div></div></div>
+<div class="action-box"><h4>Recommended actions</h4><ol><li>Tabletop one missing or stale feed. Stop automatic approvals where current data is required; route exceptions to a named owner.</li>
+<li>Agree a time limit and capacity for manual processing. Restore automation only after the feed is checked and queued decisions are reconciled.</li></ol></div>
+<div class="source-row">Primary sources: <a href="https://csrc.nist.gov/pubs/ir/8605/a/ipd">NIST IR 8605A initial public draft</a></div>
+</article></div>
+</section>
+<section>
+<div class="section-label">03 — Decision Dashboard</div>
+<h2 class="section-title">7 / 30 / 90-day actions</h2>
+<div class="table-wrap"><table><thead><tr><th>Horizon</th><th>Action</th><th>Evidence of completion</th></tr></thead><tbody><tr><td>Next 7 days</td><td>Map the December advisories to one critical managed service; request patch and exposure evidence separately.</td><td>Named owner, service scope, deployment timeline and documented investigation coverage.</td></tr>
+<tr><td>Next 30 days</td><td>Exercise a sensitive supplier change and one product-specific CRA handoff.</td><td>Independent verification, approvals, timestamps and any missed escalation.</td></tr>
+<tr><td>Next 90 days</td><td>Test a predictive dependency’s fallback and include the evidence requirements in supplier reviews.</td><td>Measured manual capacity, recovery criteria and an owner for unresolved exposure.</td></tr></tbody></table></div>
+</section>
+<section>
+<div class="section-label">04 — Questions for Leadership</div>
+<h2 class="section-title">Make the next review measurable</h2>
+<div class="panel"><h3>Which critical supplier could show us more than a patch ticket today?</h3><p>Pick one service. Show which deployments were affected, how far back the investigation went, and how the business continues if access has to be suspended. If an answer relies on an untested supplier promise, assign a remediation owner and date.</p></div>
+</section>
+<section>
+<div class="section-label">05 — Sources &amp; Method</div>
+<h2 class="section-title">Evidence and boundaries</h2>
+<p class="section-intro">Primary sources support the attributed facts. Priorities and control tests are editorial recommendations. A bulletin does not establish a customer incident; a fixed service does not prove that earlier exposure was investigated; a draft is not a regulatory requirement.</p><div class="note-box"><h4>Comparable signal scores</h4><p>Software &amp; updates 5; regulatory readiness 4; identity &amp; supplier access 4; concentration &amp; resilience 4.</p><p>Scale: 0–5, from no material signal to critical. Scores reflect evidence and the urgency of checking exposed dependencies, not the probability of disruption.</p></div><ul class="source-list"><li><a href="https://www.cert.europa.eu/publications/security-advisories/2026-024">CERT-EU: Microsoft IIS, .NET Framework and HTTP.sys</a></li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026-025">CERT-EU: F5 BIG-IP APM</a></li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026-026/">CERT-EU: Cisco Secure Email Gateway</a></li>
+<li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands">Guardio Labs: SoftSeal</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002">Microsoft: ADV260002</a></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">European Commission: conformity-assessment FAQ</a></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">European Commission: CRA reporting</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8605/a/ipd">NIST IR 8605A initial public draft</a></li></ul><a class="back-link" href="third-party-risk-intelligence-briefing.html">← All editions</a>
+</section>
+</main>
+<footer>
+<span>© 2026 Gabriel Hasik</span>
+<a href="monitoring.html">Monitoring hub</a>
+<span>Independent risk intelligence</span>
+</footer>
+</body>
+</html>
