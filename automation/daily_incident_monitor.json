@@ -47,11 +47,11 @@
           ]
         },
         {
-          "title": "NemesIIS exploitation linked to US government server compromises",
+          "title": "NemesIIS (CVE-2026-142748): researchers report US government server compromises",
           "category": "TPRM",
           "severity": "High",
-          "confidence": "Two-source corroborated",
-          "what_happened": "Researchers found evidence of US government server compromises involving the Microsoft NemesIIS flaw. Ransomware groups have also begun exploiting it.",
+          "confidence": "Original research",
+          "what_happened": "Infrawatch reported evidence of US government server compromises in records it analyzed. This is the researcher’s finding, not an agency confirmation. Separately, CISA records known ransomware use for this vulnerability.",
           "why_it_matters": "Organizations should assess their own and critical suppliers' exposure to the actively exploited flaw.",
           "hot_fix": [
             "Inventory potentially affected Microsoft deployments",
@@ -60,12 +60,12 @@
           ],
           "sources": [
             {
-              "name": "SecurityWeek",
-              "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+              "name": "Infrawatch original research",
+              "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
             },
             {
-              "name": "The Register",
-              "url": "https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408"
+              "name": "CISA Known Exploited Vulnerabilities catalog",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748"
             }
           ]
         }
@@ -99,11 +99,11 @@
           ]
         },
         {
-          "title": "Actively exploited Vite flaw used to deploy credential-stealing implant",
+          "title": "CISA lists Vite vulnerability CVE-2026-140097 as exploited",
           "category": "Software supply chain",
           "severity": "High",
-          "confidence": "Primary source",
-          "what_happened": "CISA added Vite vulnerability CVE-2026-140097 to its known exploited vulnerabilities catalog. The Hacker News reports exploitation to deliver an implant designed to steal credentials and tokens associated with AI coding tools.",
+          "confidence": "Claim-specific sources",
+          "what_happened": "Primary evidence (CISA): the Vite vulnerability is listed as known exploited. Separately, The Hacker News reported credential-stealing activity attributed to this vulnerability; the CISA listing does not establish that campaign detail.",
           "why_it_matters": "Teams using Vite should prioritize remediation and investigate potentially exposed development environments.",
           "hot_fix": [
             "Inventory Vite installations and update affected versions",
@@ -214,13 +214,13 @@
           "title": "Critical ASP.NET 'NemesIIS' RCE (CVE-2026-142748) exploited in the wild",
           "category": "Software supply chain",
           "severity": "High",
-          "confidence": "Two-source corroborated",
+          "confidence": "Historical media reports",
           "what_happened": "A critical unauthenticated remote code execution vulnerability in classic ASP.NET (tracked as CVE-2026-142748, 'NemesIIS') is being actively exploited within hours of disclosure against IIS/ASP.NET deployments.",
-          "why_it_matters": "Many enterprise and third-party web applications and gateways rely on IIS/ASP.NET; active exploitation means immediate attacker access and potential compromise of vendor-hosted or customer-facing applications.",
+          "why_it_matters": "Reports of exploitation do not establish that a specific deployment is exposed or compromised. Verify affected versions, exposure and evidence of compromise separately.",
           "hot_fix": [
-            "Apply Microsoft's patch for CVE-2026-142748 immediately",
-            "Identify and patch all IIS/ASP.NET servers (including third-party hosted instances)",
-            "Monitor web server logs and network for exploitation indicators"
+            "Check applicable versions and deploy Microsoft’s update to affected instances.",
+            "Ask hosted providers to confirm their exposure, update and investigation status.",
+            "Review relevant logs for evidence of compromise."
           ],
           "sources": [
             {
@@ -240,25 +240,39 @@
       "generated_at": "2026-12-09T07:21:47+01:00",
       "incidents": [
         {
-          "title": "Siemens Industrial Edge affected by NGINX2Root and Java4Shell issues",
+          "title": "Siemens Industrial Edge: Java4Shell fixes available for affected management products",
           "category": "Software supply chain",
           "severity": "High",
           "confidence": "Primary source",
-          "what_happened": "CISA published Siemens advisories indicating Industrial Edge products are impacted by multiple vulnerabilities (NGINX2Root family and Java4Shell variants) and Siemens is preparing fixes with recommended mitigations.",
-          "why_it_matters": "Industrial Edge platforms are used to run vendor-supplied workloads at manufacturing sites; vulnerabilities enabling local root or remote code execution increase third-party operational risk and supply-chain exposure.",
+          "what_happened": "Siemens ProductCERT lists fixes for affected Industrial Edge Management Pro V1, Pro V2 and Virtual. Device Kit and Management Cloud are listed as not affected by this advisory.",
+          "why_it_matters": "Confirm the exact product and installed version before planning remediation.",
           "hot_fix": [
-            "Identify Industrial Edge installations and apply Siemens' released updates",
-            "Implement Siemens' interim mitigations (network controls, JVM restrictions, NGINX hardening)",
-            "Audit container/edge workloads for unauthorized persistence and rotate credentials"
+            "Use the fixed version listed for your specific management product in the Siemens advisory.",
+            "Confirm the rollout and record the affected and unaffected product inventory."
           ],
           "sources": [
             {
-              "name": "CISA - Siemens Industrial Edge advisory (NGINX2Root)",
-              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06"
-            },
+              "name": "Siemens ProductCERT SSA-272816",
+              "url": "https://productcert.siemens.com/productcert/html/ssa-272816.html"
+            }
+          ]
+        },
+        {
+          "title": "Siemens Industrial Edge: NGINX2Root interim mitigations, no fix listed for affected devices",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Primary source",
+          "what_happened": "Siemens ProductCERT lists affected Industrial Edge device products and reports no fix for those products in the cited revision. This advisory has a different product scope from Java4Shell.",
+          "why_it_matters": "Installing an unrelated management update does not resolve exposure on affected Industrial Edge devices.",
+          "hot_fix": [
+            "Check the product scope and revision of the Siemens advisory.",
+            "Apply the vendor’s interim mitigations for the applicable product and review their effect on operations.",
+            "Assign an owner to track vendor fixes."
+          ],
+          "sources": [
             {
-              "name": "CISA - Siemens Industrial Edge Management Pro/Virtual (Java4Shell)",
-              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07"
+              "name": "Siemens ProductCERT SSA-935812",
+              "url": "https://productcert.siemens.com/productcert/html/ssa-935812.html"
             }
           ]
         }
@@ -6690,5 +6704,10 @@
         }
       ]
     }
-  ]
+  ],
+  "last_successful_check": {
+    "date": "2026-12-15",
+    "finished_at": "2026-12-15T07:21:27+01:00",
+    "outcome": "published"
+  }
 }

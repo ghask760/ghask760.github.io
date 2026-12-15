@@ -56,9 +56,45 @@
         cta.setAttribute('aria-label', 'Check our exposure: ' + title);
         article.append(cta);
       }
-      return {article, haystack};
+      const cves = [...new Set((title?.match(/\bCVE-\d{4}-\d{4,}\b/gi) || []).map(x => x.toLowerCase()))];
+      return {article, haystack, key: cves.length === 1 ? cves[0] : null, empty: article.classList.contains('empty-day')};
     })
   }));
+  // Group only separately dated entries with an unambiguous vulnerability identifier.
+  // Leave notices with multiple identifiers or no identifier distinct.
+  const groups = new Map();
+  for (const block of blocks) {
+    for (const entry of block.entries) {
+      if (!entry.key) continue;
+      const previous = groups.get(entry.key);
+      if (!previous) {
+        entry.article.id = entry.key;
+        groups.set(entry.key, {entry, block, updates: []});
+      } else if (previous.block.date !== block.date) {
+        entry.grouped = true;
+        previous.updates.push({entry, block});
+      }
+    }
+  }
+  for (const [key, {entry, updates}] of groups) {
+    if (!updates.length) continue;
+    const permalink = document.createElement('a');
+    permalink.href = '#' + key;
+    permalink.textContent = 'Link to this issue';
+    entry.article.append(permalink);
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = updates.length + (updates.length === 1 ? ' earlier update' : ' earlier updates');
+    details.append(summary);
+    for (const {entry: previous, block} of updates) {
+      const date = document.createElement('p');
+      date.textContent = block.section.querySelector('.day-heading span')?.textContent;
+      details.append(date, previous.article);
+    }
+    entry.article.append(details);
+    entry.haystack += ' ' + updates.map(({entry: u}) => u.haystack).join(' ');
+    entry.details = details;
+  }
   const dates = blocks.map(block => block.date).filter(Number.isFinite);
   const latest = dates.length ? Math.max(...dates) : NaN;
   if (!Number.isFinite(latest)) return; // A format change should never hide the feed.
@@ -70,21 +106,33 @@
     for (const block of blocks) {
       const inRange = archive.checked || !Number.isFinite(block.date) || block.date >= cutoff;
       let count = 0;
-      for (const {article, haystack} of block.entries) {
-        const visible = inRange && terms.every(term => haystack.includes(term));
+      let emptyVisible = false;
+      for (const {article, haystack, grouped, empty, details} of block.entries) {
+        if (grouped) continue;
+        const linked = '#' + article.id === location.hash;
+        const visible = linked || (inRange && terms.every(term => haystack.includes(term)));
         article.hidden = !visible;
-        if (visible) count++;
+        if (visible && empty) emptyVisible = true;
+        if (visible && !empty) count++;
+        if (details && (linked || terms.length)) details.open = true;
       }
-      block.section.hidden = count === 0;
-      if (block.headingCount) block.headingCount.textContent = count + (count === 1 ? ' incident' : ' incidents');
+      block.section.hidden = count === 0 && !emptyVisible;
+      if (block.headingCount) block.headingCount.textContent = count + (count === 1 ? ' item' : ' items');
       shown += count;
     }
     const scope = archive.checked ? 'full archive' : format.format(cutoff) + ' to ' + format.format(latest);
-    status.textContent = shown ? shown + (shown === 1 ? ' incident · ' : ' incidents · ') + scope :
-      'No matching incidents · ' + scope + (archive.checked ? '. Try a different search.' : '. Try the full archive.');
+    status.textContent = shown ? shown + (shown === 1 ? ' item · ' : ' items · ') + scope :
+      'No matching items · ' + scope + (archive.checked ? '. Try a different search.' : '. Try the full archive.');
   };
   search.addEventListener('input', render);
   archive.addEventListener('change', render);
-  render();
+  const revealLinkedIssue = () => {
+    render();
+    if (/^#cve-\d{4}-\d{4,}$/.test(location.hash)) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', revealLinkedIssue);
   panel.hidden = false;
+  revealLinkedIssue();
 })();
