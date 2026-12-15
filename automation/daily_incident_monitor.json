@@ -8,8 +8,8 @@
           "title": "Microsoft 365 authentication flaw abused in brand-spoofing campaign",
           "category": "TPRM",
           "severity": "High",
-          "confidence": "Two-source corroborated",
-          "what_happened": "Attackers exploited a Microsoft 365 flaw dubbed SoftSeal to send more than 10 million phishing emails impersonating over 100 brands and passing email authentication checks.",
+          "confidence": "Primary source",
+          "what_happened": "Guardio Labs observed more than 50,000 phishing emails tied to SoftSeal in its own telemetry. The campaign impersonated more than 100 brands. Microsoft published mitigation guidance in advisory ADV260002.",
           "why_it_matters": "Email authentication checks alone may not identify these messages. Organizations should review exposure to the campaign and reinforce verification of sensitive requests.",
           "hot_fix": [
             "Review Microsoft guidance for SoftSeal",
@@ -18,12 +18,12 @@
           ],
           "sources": [
             {
-              "name": "BleepingComputer",
-              "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/"
+              "name": "Guardio Labs",
+              "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands"
             },
             {
-              "name": "The Hacker News",
-              "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+              "name": "Microsoft advisory ADV260002",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002"
             }
           ]
         },
@@ -31,8 +31,8 @@
           "title": "Deloitte reports employee payroll data breach",
           "category": "Data breach",
           "severity": "Medium",
-          "confidence": "Two-source corroborated",
-          "what_happened": "Deloitte is notifying employees after an attacker accessed payroll records in September. The records contained employee personal and financial information.",
+          "confidence": "Primary source",
+          "what_happened": "Deloitte’s notice says an unauthorized third party accessed certain internal personnel payroll records in September. The notice does not establish that client data was affected.",
           "why_it_matters": "Organizations using Deloitte should assess supplier exposure without assuming client data was affected.",
           "hot_fix": [
             "Ask Deloitte for the scope and status of the incident",
@@ -41,12 +41,8 @@
           ],
           "sources": [
             {
-              "name": "BleepingComputer",
-              "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
-            },
-            {
-              "name": "SecurityWeek",
-              "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
+              "name": "Deloitte notice filed with Massachusetts",
+              "url": "https://www.mass.gov/doc/2026-2229-deloitte-llp/download#page=1"
             }
           ]
         },
