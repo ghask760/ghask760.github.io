@@ -35,7 +35,7 @@ const el=id=>document.getElementById(id);
 const form=el('inputs'), status=el('status');
 const MS=86400000, fields=['stock','demand','reserve','prep','pf','pb','pd','af','ab','ad'];
 const scenarios=['Fast','Base','Delayed'];
-const dateAt=(anchor,days)=>new Date(anchor+days*MS).toISOString().slice(0,10);
+const dateAt=(anchor,days)=>{const date=new Date(anchor+days*MS);return date.getUTCFullYear()>9999||!Number.isFinite(date.getTime())?'beyond the supported date range':date.toISOString().slice(0,10);};
 const fmt=new Intl.NumberFormat('en');
 let report='';
 function project(s){
