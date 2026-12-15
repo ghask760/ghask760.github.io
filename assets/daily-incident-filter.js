@@ -4,6 +4,16 @@
   const archive = document.getElementById('incident-archive');
   const status = document.getElementById('incident-status');
   const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const triageCategories = new Set(['tprm', 'data breach', 'software supply chain']);
+  const publicSource = href => {
+    try {
+      const url = new URL(href);
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+      // Do not carry tracking, session or signed parameters into the triage link.
+      url.search = '';
+      return url.href;
+    } catch { return null; }
+  };
   const corrections = new Map([
     ['https://msrc.microsoft.com/update-guide/vulnerability/ADV260002', '15 Dec 2026: clarified that the reported volume was measured in Guardio’s own telemetry.'],
     ['https://www.mass.gov/doc/2026-2229-deloitte-llp/download#page=1', '15 Dec 2026: linked the original filing and clarified that it does not establish client impact.']
@@ -32,7 +42,21 @@
         evidence.setAttribute('aria-label', 'Evidence: ' + evidence.textContent);
         evidence.title = 'Evidence: ' + evidence.textContent;
       }
-      return {article, haystack:normalize(article.textContent)};
+      const haystack = normalize(article.textContent);
+      const category = article.querySelector('.incident-meta span:nth-child(2)')?.textContent.trim().toLowerCase();
+      const title = article.querySelector('h3')?.textContent.trim();
+      const source = [...article.querySelectorAll('.incident-sources a')]
+        .map(a => publicSource(a.getAttribute('href'))).find(Boolean);
+      if (title && title.length <= 240 && source && source.length <= 300 && triageCategories.has(category) &&
+          (article.classList.contains('severity-high') || article.classList.contains('severity-medium'))) {
+        const cta = document.createElement('a');
+        cta.className = 'incident-triage';
+        cta.href = 'supplier-incident-triage-kit.html?' + new URLSearchParams({title, source});
+        cta.textContent = 'Check our exposure';
+        cta.setAttribute('aria-label', 'Check our exposure: ' + title);
+        article.append(cta);
+      }
+      return {article, haystack};
     })
   }));
   const dates = blocks.map(block => block.date).filter(Number.isFinite);

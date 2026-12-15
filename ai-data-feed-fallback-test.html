@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A browser-local tabletop demo for fallback decisions when an AI or supplier data feed fails."><title>AI &amp; Data Feed Fallback Test · Gabriel Hasik</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0e0e;color:#e3dbcf;font:1rem/1.6 system-ui,sans-serif}main,nav{max-width:70rem;margin:auto;padding:1.2rem}nav{border-bottom:1px solid #34302b}a{color:#efb76d}h1,h2{font-family:Georgia,serif;line-height:1.15;color:#f6eee2}h1{font-size:clamp(2rem,6vw,4rem);max-width:20ch;margin:.5rem 0}h2{font-size:1.65rem}.badge{display:inline-block;color:#efb76d;font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;border:1px solid #79502b;padding:.15rem .5rem}.intro{max-width:68ch}.panel,fieldset{min-width:0;background:#181614;border:1px solid #47382a;padding:1rem;margin:0 0 1rem}legend{padding:0 .4rem;color:#efb76d;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem}label{display:grid;gap:.22rem;align-content:start;margin-bottom:.6rem}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;min-width:0;border:1px solid #79634f;padding:.45rem .6rem;color:#f6eee2;background:#100e0d;border-radius:.2rem;color-scheme:dark}textarea{min-height:5rem;resize:vertical}button{border:1px solid #a17347;background:#251b12;color:#f8eadd;border-radius:.2rem;padding:.45rem .75rem;cursor:pointer}button[type=submit]{background:#e8a84c;color:#160f09;font-weight:700}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}small,.hint{color:#c0b5a7}.result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.error{color:#ffb6a8}output{display:block;min-height:1.6em}:focus-visible{outline:2px solid #f0b968;outline-offset:3px}
+</style></head>
+<body><nav aria-label="Site navigation"><a href="index.html">Gabriel Hasik</a> · <a href="tools.html">All tools</a></nav>
+<main><header><span class="badge">Interactive demo</span><h1>AI &amp; Data Feed Fallback Test</h1><p class="intro">Run a tabletop for a stale, missing or suspicious supplier feed. Decide what pauses, what people can process manually, and what must be verified before automation resumes.</p><p class="hint">Use fictional names and figures. This tool runs in your browser, without an account, data uploads or automatic storage. Nothing is submitted to a supplier.</p></header>
+<form id="test">
+<div class="actions"><button type="button" id="sample">Load fictional scenario</button><button type="reset">Reset</button></div>
+<fieldset><legend>1 · Define the dependency</legend><div class="grid">
+<label>Service or decision <input name="service" required maxlength="120" placeholder="Returns approval"></label>
+<label>Data dependency <input name="feed" required maxlength="120" placeholder="Order verification feed"></label>
+<label>Incident owner <input name="owner" required maxlength="120" placeholder="Service owner or name"></label>
+<label>Manual reviewer <input name="reviewer" required maxlength="120" placeholder="Duty operations lead"></label>
+<label>Recovery approver <input name="approver" required maxlength="120" placeholder="Service and data lead"></label>
+</div></fieldset>
+<fieldset><legend>2 · Choose how automation behaves</legend><p class="hint">Decide separately for each failure mode. If any decisions can continue, name exactly which ones and what makes that safe.</p>
+<div class="grid">
+<label>Stale feed <select name="stale" required><option value="">Select</option><option>Pause</option><option>Manual review</option><option>Continue in defined scope</option></select></label>
+<label>Missing feed <select name="missing" required><option value="">Select</option><option>Pause</option><option>Manual review</option><option>Continue in defined scope</option></select></label>
+<label>Suspicious results <select name="suspicious" required><option value="">Select</option><option>Pause</option><option>Manual review</option><option>Continue in defined scope</option></select></label>
+<label>Freshness limit (minutes) <input name="fresh" type="number" min="1" max="525600" step="1" required></label>
+</div><label>Suspicion trigger <input name="trigger" required maxlength="200" placeholder="Rejection rate doubles vs normal"></label>
+<label>Allowed continuation and safeguards <textarea name="scope" maxlength="1200" placeholder="Required if anything continues: list decisions, independent evidence and stop conditions."></textarea></label>
+</fieldset>
+<fieldset><legend>3 · Test one failure mode and the queue</legend>
+<div class="grid">
+<label>Failure injected <select name="event" required><option value="stale">Stale feed</option><option value="missing">Missing feed</option><option value="suspicious">Suspicious results</option></select></label>
+<label>Incoming fallback work (cases/hour) <input name="demand" type="number" min="0" max="1000000" step="0.1" required></label>
+<label>Available manual capacity (cases/hour) <input name="capacity" type="number" min="0" max="1000000" step="0.1" required></label>
+<label>Starting backlog (cases) <input name="start" type="number" min="0" max="10000000" step="1" required></label>
+<label>Exercise duration (hours) <input name="duration" type="number" min="0.1" max="720" step="0.1" required></label>
+<label>Escalation threshold (queued cases) <input name="limit" type="number" min="1" max="10000000" step="1" required></label>
+</div><p class="hint">Enter only the cases that cannot safely continue automatically. Pause assumes no processing. Other modes apply the manual capacity entered for the fallback queue.</p></fieldset>
+<fieldset><legend>4 · Agree when to resume</legend>
+<label>Recovery evidence and reconciliation steps <textarea name="recover" required maxlength="1500" placeholder="Check freshness and integrity, compare sample outcomes against trusted data, reconcile queued and manually processed decisions."></textarea></label>
+<label>Time of next update or review <input name="update" required maxlength="120" placeholder="30 minutes after declaration"></label>
+</fieldset>
+<div class="actions"><button type="submit">Run tabletop test</button></div><output id="message" aria-live="polite"></output>
+</form>
+<section class="panel" id="results" aria-labelledby="out-title" hidden><h2 id="out-title" tabindex="-1">Tabletop plan</h2><pre class="result" id="plan"></pre><div class="actions"><button type="button" id="copy">Copy plan</button><button type="button" id="download">Download text</button></div><p id="export" role="status"></p></section>
+<p class="hint">The projection assumes constant workload and staffing and does not model queue priority, delayed arrivals or shift changes. Validate it with real observations in an approved environment. Inspired by <a href="https://csrc.nist.gov/pubs/ir/8605/a/ipd">NIST IR 8605A, initial public draft</a>. This demo is not a standard, a control assessment or evidence of compliance.</p>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const form=byId('test'), results=byId('results'), plan=byId('plan'), message=byId('message'), exported=byId('export');
+const controls=form.elements;
+const sample={service:'Demo returns approval',feed:'Order verification feed (fictional)',owner:'Operations duty lead',reviewer:'Returns queue supervisor',approver:'Service owner and data steward',stale:'Manual review',missing:'Pause',suspicious:'Pause',fresh:'30',trigger:'Approval rate doubles or response schema changes',scope:'',event:'stale',demand:'42',capacity:'30',start:'6',duration:'4',limit:'36',recover:'Verify timestamps and the feed integrity against the source. Compare a sample against independently verified orders. Reconcile held and manually processed cases without duplicate decisions. Obtain recorded approval before resuming.',update:'30 minutes after declaration'};
+const names={stale:'Stale feed',missing:'Missing feed',suspicious:'Suspicious results'};
+const fmt=n=>new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(n);
+function resetOutput(){results.hidden=true;plan.textContent='';message.textContent='';message.className='';exported.textContent=''}
+byId('sample').addEventListener('click',()=>{resetOutput();for(const [k,v] of Object.entries(sample))controls.namedItem(k).value=v;message.textContent='Fictional scenario loaded. Run the test or change any input.'});
+form.addEventListener('reset',resetOutput);
+form.addEventListener('input',resetOutput);
+form.addEventListener('change',resetOutput);
+function exercise(o){
+ const mode=o[o.event], staffing=mode==='Pause'?0:Number(o.capacity), net=Number(o.demand)-staffing, start=Number(o.start), duration=Number(o.duration), limit=Number(o.limit);
+ const backlog=Math.max(0,start+net*duration), peak=Math.max(start,backlog);
+ const crossing=start>=limit?0:(net>0?(limit-start)/net:Infinity);
+ const requiredGaps=[];
+ if(crossing<=duration)requiredGaps.push('Queue reaches the threshold within the exercise. Agree a staffing, prioritisation or service restriction decision before that time.');
+ if(net>0)requiredGaps.push('Fallback does not keep pace with incoming cases. Confirm how critical cases are prioritised.');
+ if(mode==='Pause'&&Number(o.capacity)>0)requiredGaps.push('Manual capacity is not credited while decisions are paused. Confirm what happens to urgent held cases.');
+ if(mode==='Continue in defined scope')requiredGaps.push('Verify that the permitted decisions really have independent evidence and cannot depend on the failing feed.');
+ return {mode,staffing,net,backlog,peak,crossing,requiredGaps};
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();resetOutput();
+ const o=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,String(v).trim()]));
+ const textFields=['service','feed','owner','reviewer','approver','trigger','recover','update'];
+ if(textFields.some(k=>!o[k])||(['stale','missing','suspicious'].some(k=>o[k]==='Continue in defined scope')&&!o.scope)){
+ message.className='error';message.textContent='Fill in all required fields. If any mode continues, describe its allowed decisions and safeguards.';return}
+ const {mode,staffing,net,backlog,peak,crossing,requiredGaps}=exercise(o);
+ const projection=crossing===0?'Already reached at declaration.':crossing===Infinity?'Not reached at these rates.':'After '+fmt(crossing)+' h'+(crossing>Number(o.duration)?' (after the exercise window).':'.');
+ plan.textContent=[
+ 'FALLBACK TABLETOP PLAN · DEMO','Service: '+o.service,'Dependency: '+o.feed,'Incident owner: '+o.owner,'Manual reviewer: '+o.reviewer,'Recovery approver: '+o.approver,'',
+ '1. Inject: '+names[o.event],'Decision for this exercise: '+mode,
+ 'Stale after '+o.fresh+' minutes → '+o.stale,'Missing feed → '+o.missing,'Suspicious results → '+o.suspicious,'Suspicion trigger: '+o.trigger,
+ ...(o.scope?['Permitted continuation and safeguards: '+o.scope]:[]),'',
+ '2. Queue projection','Start: '+o.start+' cases; incoming: '+o.demand+' cases/h; credited capacity: '+fmt(staffing)+' cases/h.',
+ 'Net queue rate while work is waiting: '+(net>0?'+':'')+fmt(net)+' cases/h.',
+ 'After '+o.duration+' h: approximately '+fmt(backlog)+' queued; peak approximately '+fmt(peak)+'.',
+ 'Escalate at '+o.limit+' queued cases. '+projection,'Next review: '+o.update,'',
+ '3. Recovery gates','Proposed evidence and reconciliation: '+o.recover,
+ 'Confirm with '+o.approver+' that criteria passed before resuming. Record time, evidence and decision; if a gate fails, remain in fallback.','',
+ '4. Gaps to discuss',...(requiredGaps.length?requiredGaps.map(v=>'• '+v):['• No queue breach is projected in this exercise. Validate assumptions, owner availability, and evidence during the tabletop.']),'',
+ 'Planning model only: constant rates; a queue cannot fall below zero. This output does not approve any operational change.'
+ ].join('\n');
+ results.hidden=false;byId('out-title').focus();
+});
+byId('copy').addEventListener('click',async()=>{if(!plan.textContent)return;try{await navigator.clipboard.writeText(plan.textContent);exported.textContent='Copied to clipboard.'}catch{exported.textContent='Clipboard unavailable. Select the plan text or use Download text.'}});
+byId('download').addEventListener('click',()=>{if(!plan.textContent)return;const url=URL.createObjectURL(new Blob([plan.textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='fallback-tabletop-demo.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);exported.textContent='Download requested.'});
+</script></body></html>

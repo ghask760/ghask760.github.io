@@ -310,6 +310,12 @@
       .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: flex-end; }
       .nav-links a { font-size: 0.64rem; }
     }
+    .tools-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+    .demo-badge { border: 1px solid var(--accent-dim); padding: 2px 8px; color: var(--accent2, #edb464); background: #281c10; }
+    .tool-card p, .card-footer { color: var(--text-mid); }
+    .existing-tools-title { margin-top: 3rem; }
+    .tool-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    @media (max-width: 640px) { .tool-card { padding: 1.25rem; } .hero { min-height: auto; } }
   </style>
 </head>
 <body>
@@ -334,11 +340,32 @@
   </section>
 
   <section id="tools-overview">
-    <div class="section-label">01 &mdash; Published Tools</div>
-    <h2 class="section-title">Working tools with short implementation notes.</h2>
-    <p class="section-intro">
-      Each tool includes a practical explanation of where it fits, how to adapt it, and what limitations to keep in mind before using it in a real governance process.
-    </p>
+    <div class="section-label">01 &mdash; Interactive demos</div>
+    <h2 class="section-title">Try a working example</h2>
+    <p class="section-intro">Each demo runs in your browser without an account. Start with the fictional example, then adapt it using non-confidential information. The demos do not send your inputs to a server and do not provide independent assurance.</p>
+
+    <div class="tools-grid" aria-label="Interactive demos">
+      <a class="tool-card demo-card" href="supplier-incident-triage-kit.html">
+        <div class="card-meta"><span class="cat">Incident response</span><span class="demo-badge">Demo</span></div>
+        <h3>Supplier Incident Triage Kit</h3>
+        <p>Separate what was affected, what was fixed and what was checked before the fix. Draft questions for the supplier and a short internal briefing.</p>
+        <div class="card-footer">Open interactive demo <span aria-hidden="true">→</span></div>
+      </a>
+      <a class="tool-card demo-card" href="supply-disruption-calculator.html">
+        <div class="card-meta"><span class="cat">Supply continuity</span><span class="demo-badge">Demo</span></div>
+        <h3>Supply Disruption Calculator</h3>
+        <p>Compare stock cover with primary and alternate delivery scenarios. See the potential shortfall and the latest day you can switch.</p>
+        <div class="card-footer">Open interactive demo <span aria-hidden="true">→</span></div>
+      </a>
+      <a class="tool-card demo-card" href="ai-data-feed-fallback-test.html">
+        <div class="card-meta"><span class="cat">AI and data dependencies</span><span class="demo-badge">Demo</span></div>
+        <h3>AI &amp; Data Feed Fallback Test</h3>
+        <p>Test stale, missing and suspicious inputs. Decide which automated actions pause, how much manual work the team can handle and when to resume.</p>
+        <div class="card-footer">Open interactive demo <span aria-hidden="true">→</span></div>
+      </a>
+    </div>
+
+    <h2 class="section-title existing-tools-title">Other tools and templates</h2>
 
     <div class="tools-grid">
       <a class="tool-card" href="supplier-risk-data-mapper.html">
