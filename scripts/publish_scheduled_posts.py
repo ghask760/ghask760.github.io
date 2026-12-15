@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEDULE_PATH = ROOT / "automation" / "scheduled_posts.json"
 SCHEDULED_ARTICLES = ROOT / "_scheduled-posts" / "articles"
 BASE_URL = "https://gabrielhasik.com"
+HOMEPAGE_ARTICLE_LIMIT = 3
 
 INDEX_START = "<!-- SCHEDULED_POSTS_START -->"
 INDEX_END = "<!-- SCHEDULED_POSTS_END -->"
@@ -114,7 +115,7 @@ def copy_due_articles(posts: list[dict]) -> None:
 def update_index(posts: list[dict]) -> None:
     path = ROOT / "index.html"
     content = path.read_text(encoding="utf-8")
-    cards = "\n\n".join(blog_card(post) for post in posts)
+    cards = "\n\n".join(blog_card(post) for post in posts[:HOMEPAGE_ARTICLE_LIMIT])
     path.write_text(replace_between(content, INDEX_START, INDEX_END, cards), encoding="utf-8")
 
 
