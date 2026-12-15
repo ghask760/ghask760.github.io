@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Browser-local demo for turning supplier security incident notices into evidence questions and a short internal briefing."><title>Supplier Incident Triage Kit · Demo | Gabriel Hasik</title><style>:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#39342d;--ink:#f4eadb;--muted:#c0b7aa;--accent:#ffc675}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main,nav{max-width:69rem;margin:auto;padding:1.2rem}a{color:var(--accent)}header{padding:1.5rem 0}h1{font:700 clamp(2.4rem,7vw,4.4rem)/1.07 Georgia,serif;margin:.5rem 0}h2{font-family:Georgia,serif}.badge{display:inline-block;color:var(--accent);border:1px solid currentColor;padding:.2rem .55rem;letter-spacing:.13em;font-weight:700}fieldset,.panel{margin:0 0 1rem;padding:1.1rem;border:1px solid var(--line);background:var(--panel);min-width:0}legend{padding:0 .4rem;color:var(--accent);font-weight:750}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.wide{grid-column:1/-1}label{display:grid;gap:.3rem;font-weight:600}small,.muted{color:var(--muted);font-weight:400}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.55rem;border:1px solid #625748;border-radius:4px;background:#111;color:var(--ink)}textarea{min-height:5rem;resize:vertical}button{padding:.52rem .8rem;border:1px solid #746347;border-radius:4px;background:#24201a;color:var(--ink);cursor:pointer}button[type=submit]{background:var(--accent);color:#17120e;font-weight:750}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}.impact{font-weight:700}#message{min-height:1.5em;color:var(--accent)}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}fieldset,.panel{padding:.8rem}main,nav{padding:.9rem}}</style></head>
+<body><nav aria-label="Breadcrumb"><a href="index.html">Gabriel Hasik</a> / <a href="tools.html">Tools</a></nav>
+<main><header><span class="badge">INTERACTIVE DEMO</span><h1>Supplier Incident Triage Kit</h1><p>Turn one supplier notice into precise evidence questions and a short internal briefing.</p><p class="muted">No account, storage, network requests or automatic sending. Use the fictional sample or anonymised inputs. Do not enter credentials, personal data or confidential incident details. Copied and downloaded reports leave this page under your control.</p></header>
+<div class="actions"><button type="button" id="demo">Load fictional scenario</button><button type="button" id="clear" form="triage">Clear all</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+<noscript><p>This demonstration requires JavaScript to generate outputs. It does not send anything.</p></noscript>
+<form id="triage" autocomplete="off">
+<fieldset><legend>1. Supplier notice</legend><div class="grid">
+<label class="">Supplier<input id="supplier" type="text" maxlength="300" required></label><label class="">Business service or dependency<input id="service" type="text" maxlength="300" required></label>
+<label class="">Notice received (team-local)<input id="notice" type="datetime-local"  ></label>
+<label class="">Source type<select id="source"><option>Unknown</option><option>Supplier notice</option><option>Public advisory</option><option>Internal observation</option><option>Third-party report</option></select></label>
+<label class="wide">Reference ID or URL (text only)<small>References are not opened or fetched.</small><input id="reference" type="text" maxlength="300" ></label>
+<label class="wide">Notice summary<small>Describe what the source reports, not what you assume happened.</small><textarea id="noticeSummary" maxlength="2000"></textarea></label>
+</div></fieldset>
+<fieldset><legend>2. Scope, fix and pre-fix review</legend>
+<p class="muted">Track each deployment separately, including backup or failover. “Fixed” and “exposure investigated” are different questions.</p><div id="scopes"></div><button type="button" id="add-scope">Add deployment or scope</button></fieldset>
+<fieldset><legend>3. Decision and follow-up</legend><div class="grid">
+<label class="wide">Current decision or proposed next step<textarea id="decision" maxlength="2000"></textarea></label>
+<label class="">Decision owner or team<input id="owner" type="text" maxlength="300" ></label><label class="">Next update (team-local)<input id="next" type="datetime-local"  ></label>
+<label class="wide">Continuity actions or constraints<textarea id="constraints" maxlength="2000"></textarea></label>
+</div></fieldset><div class="actions"><button type="submit">Generate questions and briefing</button></div></form>
+<section id="output" hidden aria-labelledby="output-title"><h2 id="output-title" tabindex="-1">Your reports</h2><section class="panel"><h3>Questions to ask the supplier</h3><div class="actions"><button type="button" id="copy-questions">Copy questions</button><button type="button" id="download-questions">Download questions</button></div><pre id="questions"></pre></section><section class="panel"><h3>Short internal briefing</h3><div class="actions"><button type="button" id="copy-brief">Copy briefing</button><button type="button" id="download-brief">Download briefing</button></div><pre id="brief"></pre></section></section>
+<template id="scope-template"><fieldset><legend></legend><div class="grid">
+<label class="wide">Deployment or scope<input data-field="scope" type="text" maxlength="300" required></label>
+<label class="">Affected scope status<select data-field="scopeState"><option>Unknown</option><option>Potentially affected</option><option>Confirmed affected</option><option>Confirmed not affected</option></select></label>
+<label class="">Scope evidence or source<input data-field="scopeEvidence" type="text" maxlength="300" ></label>
+<label class="">Remediation status<select data-field="fixState"><option>Unknown</option><option>No fix reported</option><option>Mitigated</option><option>Supplier reports fixed</option><option>Fix independently verified</option><option>Not applicable</option></select></label>
+<label class="">Remediation time (team-local)<input data-field="fixTime" type="datetime-local"  ></label>
+<label class="wide">Remediation evidence<input data-field="fixEvidence" type="text" maxlength="300" ></label>
+<label class="">Pre-fix exposure review<select data-field="reviewState"><option>Unknown</option><option>Not started</option><option>In progress</option><option>Partially reviewed</option><option>Review complete</option><option>Not applicable</option></select></label>
+<label class="">Period covered by pre-fix review<input data-field="reviewWindow" type="text" maxlength="300" ></label>
+<label class="">Review evidence or outcome<textarea data-field="reviewEvidence" maxlength="2000"></textarea></label><label class="">Evidence gaps or uncertainty<textarea data-field="gaps" maxlength="2000"></textarea></label>
+</div><div class="actions"><button data-remove type="button">Remove scope</button></div></fieldset></template>
+</main><script>(() => {
+'use strict';
+const by=id=>document.getElementById(id);
+const form=by('triage'), list=by('scopes'), template=by('scope-template');
+const fields=['supplier','service','notice','source','reference','noticeSummary','decision','owner','next','constraints'];
+const scopeKeys=['scope','scopeState','scopeEvidence','fixState','fixTime','fixEvidence','reviewState','reviewWindow','reviewEvidence','gaps'];
+const demo={supplier:'Harbor Lantern Systems (fictional)',service:'Supplier portal for order confirmations',notice:'2026-12-15T10:00',source:'Supplier notice',reference:'Fictional advisory HLS-DEMO-104',noticeSummary:'The supplier reports a security incident affecting its managed portal. Restore work is complete for the primary deployment; no record yet confirms the failover deployment or historical customer exposure.',decision:'Keep the service online while the service owner obtains the failover and historical review evidence. Reassess if the supplier confirms exposure or misses the agreed update.',owner:'Duty service owner (example)',next:'2026-12-16T10:00',constraints:'Keep the manual confirmation queue ready and preserve relevant internal records.'};
+const demoScopes=[{scope:'Primary deployment',scopeState:'Confirmed affected',scopeEvidence:'Supplier advisory identifies the primary deployment.',fixState:'Supplier reports fixed',fixTime:'2026-12-15T09:30',fixEvidence:'No dated deployment record provided yet.',reviewState:'Partially reviewed',reviewWindow:'12–15 Dec; coverage before 12 Dec unknown',reviewEvidence:'Supplier says it reviewed authentication records from this period.',gaps:'Need earliest possible exposure date and confirmation of customer-data scope.'},{scope:'Failover deployment',scopeState:'Unknown',scopeEvidence:'Supplier notice omits failover.',fixState:'Unknown',fixTime:'',fixEvidence:'',reviewState:'Unknown',reviewWindow:'',reviewEvidence:'',gaps:'Ask whether failover shares the same release and whether it was ever active.'}];
+const normalize=s=>String(s??'').trim();
+const value=(s,fallback='Not provided')=>normalize(s)||fallback;
+const date=s=>value(s).replace('T',' ');
+function reports(input, scopes) {
+ const d=Object.fromEntries(fields.map(k=>[k,value(input[k])]));
+ const lines=scopes.map((sc,i)=>[
+  (i+1)+'. '+value(sc.scope,'Unnamed deployment'), 
+  '   Affected scope: '+value(sc.scopeState,'Unknown')+' | Evidence: '+value(sc.scopeEvidence),
+  '   Remediation: '+value(sc.fixState,'Unknown')+' | Time: '+date(sc.fixTime)+' | Evidence: '+value(sc.fixEvidence),
+  '   Pre-fix review: '+value(sc.reviewState,'Unknown')+' | Window: '+value(sc.reviewWindow)+' | Evidence: '+value(sc.reviewEvidence),
+  '   Gaps / exposure still unconfirmed: '+value(sc.gaps, 'None documented; confirm with supplier.')
+ ].join('\n'));
+ const context=['SUPPLIER INCIDENT · INTERNAL BRIEFING (DEMO)','Supplier: '+d.supplier,'Service: '+d.service,'Notice received: '+date(input.notice)+' (team-local time)','Source: '+d.source+' | Reference: '+d.reference,'Notice summary (attributed): '+d.noticeSummary].join('\n');
+ const brief=[context,lines.join('\n\n'),['DECISION AND FOLLOW-UP','Current decision / proposed next action: '+d.decision,'Decision owner: '+d.owner,'Next update: '+date(input.next)+' (team-local time)','Continuity actions / constraints: '+d.constraints,'Do not infer absence of exposure from a fix. Verify supplier statements and document remaining uncertainty before closure.'].join('\n')].join('\n\n');
+ const questionList=scopes.map(sc=>{
+  const label=value(sc.scope,'this deployment');
+  return ['For '+label+':',
+   '• Which services, environments (including failover) and customer data could be affected? Please provide the basis for the scope determination.',
+   '• What mitigation or fix is in place, when was it applied here, and what dated evidence confirms its state?',
+   '• What pre-fix period did you investigate, what records did you check, and what was the result? Please explain gaps or unavailable records.',
+   '• What remains open, who owns it, and when will you update us?'+(normalize(sc.gaps)?' Gap to address: '+normalize(sc.gaps):'')].join('\n');
+ }).join('\n\n');
+ const questions=['SUPPLIER FOLLOW-UP QUESTIONS (DEMO)','Supplier: '+d.supplier+' | Service: '+d.service,'Reference: '+d.reference,questionList,'Please separate confirmed findings from unknowns and share your next-update time.'].join('\n\n');
+ return {brief,questions};
+}
+function addScope(data={}) {
+ const row=template.content.firstElementChild.cloneNode(true);
+ for(const k of scopeKeys) {const el=row.querySelector('[data-field='+k+']');if(k in data)el.value=data[k];}
+ row.querySelector('button').addEventListener('click',()=> {if(list.children.length>1){row.remove();updateRows(); if(output)render(); by('add-scope').focus();}});
+ list.append(row); updateRows(); return row;
+}
+function updateRows(){
+ const rows=[...list.children];
+ rows.forEach((row,i)=>{row.querySelector('legend').textContent='Deployment or scope '+(i+1);const b=row.querySelector('button');b.disabled=rows.length===1;b.setAttribute('aria-label','Remove deployment or scope '+(i+1));});
+ by('add-scope').disabled=rows.length>=12;
+}
+function read() {return reports(Object.fromEntries(fields.map(k=>[k,normalize(by(k).value)])),[...list.children].map(r=>Object.fromEntries(scopeKeys.map(k=>[k,normalize(r.querySelector('[data-field='+k+']').value)]))));}
+const status=s=>{by('message').textContent=s;};
+let output=null;
+function render(){output=read();for(const k of ['questions','brief']) by(k).textContent=output[k]; by('output').hidden=false; status('Questions and briefing updated.');}
+function reset(mode){
+ form.reset(); list.replaceChildren(); output=null; by('output').hidden=true;
+ if(mode==='demo'){for(const k of fields)by(k).value=demo[k]; demoScopes.forEach(addScope);render();status('Fictional scenario loaded and reports generated.');}
+ else {addScope();status(mode==='reset'?'Inputs and reports cleared.':'');}
+}
+async function copy(k){
+ if(!output)return;
+ const s=output[k];try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(s);status('Copied to clipboard.');}catch{
+  const fallback=document.createElement('textarea'); fallback.value=s; document.body.append(fallback); fallback.select();
+  let success=false;try{success=document.execCommand('copy');}catch{}fallback.remove();status(success?'Copied to clipboard.':'Copy unavailable. Select the report text or download it.');
+ }
+}
+function download(k){
+ if(!output)return;
+ const url=URL.createObjectURL(new Blob([output[k]],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='supplier-incident-'+k+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status('Download started.');
+}
+form.addEventListener('submit',e=>{e.preventDefault();render();by('output-title').focus();});
+form.addEventListener('input',()=>{if(output){output=null;by('output').hidden=true;status('Inputs changed. Generate updated reports.');}});
+by('add-scope').addEventListener('click',()=>{if(list.children.length<12){addScope().querySelector('[data-field=scope]').focus();if(output)render();}});
+
+by('demo').addEventListener('click',()=>reset('demo'));
+by('clear').addEventListener('click',()=>{if(window.confirm('Clear all inputs and generated reports?'))reset('reset');});
+for(const k of ['questions','brief']){by('copy-'+k).addEventListener('click',()=>copy(k));by('download-'+k).addEventListener('click',()=>download(k));}
+reset();
+const q=new URLSearchParams(location.search);
+const clean=s=>String(s??'').replace(/[\u0000-\u0020\u007f]+/g,' ').trim();
+const publicTitle=clean(q.get('title')).slice(0,240);
+let publicSource='';
+const sourceArg=clean(q.get('source'));
+if(sourceArg&&sourceArg.length<=300){try{const u=new URL(sourceArg);if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password)publicSource=u.href;}catch{}}
+if(publicTitle||publicSource){
+ if(publicTitle)by('noticeSummary').value='Public incident title: '+publicTitle;
+ if(publicSource){by('source').value='Public advisory';by('reference').value=publicSource;}
+ status('Public monitor reference prefilled. Confirm whether your supplier, services, failover or data are affected before drawing conclusions.');
+}
+})();</script></body></html>
