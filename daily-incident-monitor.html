@@ -413,6 +413,11 @@
     .incident-archive-option { display:flex; align-items:center; gap:.55rem; }
     .incident-archive-option input { width:1.1rem; height:1.1rem; accent-color:var(--accent2); }
     #incident-status, .incident-legend, .incident-correction { color:var(--text-mid); font-size:.86rem; }
+    .incident-method { margin:0 0 2rem; padding:.9rem 1rem; border:1px solid var(--border); border-radius:8px; background:var(--bg2); }
+    .incident-method summary { cursor:pointer; color:var(--text-hi); font-weight:500; }
+    .incident-method p { margin:.6rem 0 0; color:var(--text); font-size:.92rem; }
+    .incident-method a, .incident-triage { color:var(--accent2); text-underline-offset:.18em; }
+    .incident-triage { display:inline-block; margin-top:.6rem; }
     .incident-correction { border-left:2px solid var(--accent2); margin-top:.8rem; padding-left:.65rem; }
   </style>
 </head>
@@ -461,6 +466,12 @@
   </div>
 
   <main>
+    <details class="incident-method" id="methodology">
+      <summary>How this monitor works</summary>
+      <p>An automated daily job scans a curated set of public feeds, including CISA and specialist security reporting. It uses a model to select relevant signals, summarize them and suggest defensive checks. The pipeline holds back duplicates, weakly sourced items and routine news without clear supplier or supply-chain relevance. Its publication rule is at least one primary source or two independent, reliable secondary sources. The automated checks are not a guarantee of source independence, completeness or human review.</p>
+      <p><strong>What happened</strong> summarizes what the linked sources report. <strong>Why it matters</strong> is analysis, and <strong>Hot fix</strong> suggests checks or mitigations. The source badge describes the evidence behind the report. It does not confirm that any particular customer, tenant or dataset was affected. Verify your own dependencies and exposure with your supplier.</p>
+      <p>Material editorial corrections carry a dated note on the affected card. If an entry needs correcting, <a href="index.html#contact">contact Gabriel</a> with the title, edition and a public source if available.</p>
+    </details>
     <div class="section-label">Automated Daily Entries</div>
     <section id="incident-controls" aria-label="Filter incident entries" hidden>
       <label for="incident-search">Find a supplier or product</label>
