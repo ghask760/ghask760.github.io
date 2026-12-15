@@ -405,6 +405,16 @@
       .status-cell:last-child { border-bottom: none; }
     }
   </style>
+<style>
+    #incident-controls { display:grid; gap:.6rem; margin:1.2rem 0 1.8rem; padding:1rem; border:1px solid var(--border); border-radius:8px; background:var(--bg2); }
+    #incident-controls[hidden], .daily-block[hidden], .incident-card[hidden] { display:none !important; }
+    #incident-search { width:100%; min-width:0; color:var(--text-hi); background:var(--bg); border:1px solid var(--text-mid); padding:.65rem; border-radius:4px; font:inherit; }
+    #incident-controls input:focus-visible { outline:2px solid var(--accent2); outline-offset:3px; }
+    .incident-archive-option { display:flex; align-items:center; gap:.55rem; }
+    .incident-archive-option input { width:1.1rem; height:1.1rem; accent-color:var(--accent2); }
+    #incident-status, .incident-legend, .incident-correction { color:var(--text-mid); font-size:.86rem; }
+    .incident-correction { border-left:2px solid var(--accent2); margin-top:.8rem; padding-left:.65rem; }
+  </style>
 </head>
 <body>
   <nav>
@@ -452,6 +462,13 @@
 
   <main>
     <div class="section-label">Automated Daily Entries</div>
+    <section id="incident-controls" aria-label="Filter incident entries" hidden>
+      <label for="incident-search">Find a supplier or product</label>
+      <input id="incident-search" type="search" placeholder="e.g. Microsoft, Deloitte or a CVE" autocomplete="off"/>
+      <label class="incident-archive-option"><input id="incident-archive" type="checkbox"/> Search and browse the full archive</label>
+      <p id="incident-status" role="status" aria-live="polite"></p>
+      <p class="incident-legend">Dates are publication dates. The seven-day window ends on the latest edition. Evidence labels describe sourcing, not proof that your organization was affected.</p>
+    </section>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
       <section class="daily-block">
@@ -5796,5 +5813,6 @@
     <span>Built with intention &middot; <a href="https://gabrielhasik.com">gabrielhasik.com</a></span>
     <span>Cyber &middot; Risk &middot; Supply Chain</span>
   </footer>
+  <script defer src="assets/daily-incident-filter.js"></script>
 </body>
 </html>
