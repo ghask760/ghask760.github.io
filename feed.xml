@@ -7,34 +7,16 @@
     <language>en</language>
     <lastBuildDate>Tue, 15 Dec 2026 17:18:00 +0100</lastBuildDate>
     <atom:link href="https://gabrielhasik.com/feed.xml" rel="self" type="application/rss+xml"/>
-<item><title>Third-Party Risk Intelligence Briefing · December 2026</title><link>https://gabrielhasik.com/tprm-briefing-december-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-december-2026.html</guid><pubDate>Tue, 15 Dec 2026 17:18:00 +0100</pubDate><description>December TPRM briefing on supplier remediation, pre-fix exposure, trusted approvals, CRA reporting and predictive models.</description></item>
-<item><title>Geopolitical Supply Chain Risks · December 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-december-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-december-2026.html</guid><pubDate>Tue, 15 Dec 2026 17:18:00 +0100</pubDate><description>December supply chain briefing on selective Suez routing, diesel availability, strategic raw materials and EU export controls.</description></item>
-<item><title>Third-Party Risk Intelligence Briefing - November 2026</title><link>https://gabrielhasik.com/tprm-briefing-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>Connected refrigeration, NetScaler vulnerabilities, AI-assisted attacks and supplier resilience.</description></item>
-<item><title>Geopolitical Supply Chain Risks - November 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>China export control reprieve, Hormuz maritime risk and sanctions exposure.</description></item>
-<item><title>Third-Party Risk Intelligence Briefing - October 2026</title><link>https://gabrielhasik.com/tprm-briefing-october-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-october-2026.html</guid><pubDate>Thu, 15 Oct 2026 09:00:00 +0200</pubDate><description>Refrigeration-controller attacks, NetScaler exploitation, partner continuity and CRA reporting follow-through.</description></item>
-<item><title>Geopolitical Supply Chain Risks - October 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-october-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-october-2026.html</guid><pubDate>Thu, 15 Oct 2026 09:00:00 +0200</pubDate><description>Diesel availability, uneven trade growth, critical-material capacity and UK Iran sanctions follow-through.</description></item>
-    <item>
-      <title>Third-Party Risk Intelligence Briefing - September 2026</title>
-      <link>https://gabrielhasik.com/tprm-briefing-september-2026.html</link>
-      <guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-september-2026.html</guid>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 +0200</pubDate>
-      <description>CRA reporting, BGP-enabled update compromise, supplier API credentials, federated identity and cloud resilience, with practical control actions.</description>
-    </item>
 
-    <item>
-      <title>Geopolitical Supply Chain Risks - September 2026</title>
-      <link>https://gabrielhasik.com/geopolitical-supply-chain-risks-september-2026.html</link>
-      <guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-september-2026.html</guid>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 +0200</pubDate>
-      <description>Strait of Hormuz disruption, oil supply, UK Iran sanctions, trade momentum and rare-earth concentration translated into supply chain decisions.</description>
-    </item>
+    <item><title>Third-Party Risk Intelligence Briefing · December 2026</title><link>https://gabrielhasik.com/tprm-briefing-december-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-december-2026.html</guid><pubDate>Tue, 15 Dec 2026 17:18:00 +0100</pubDate><description>December TPRM briefing on supplier remediation, pre-fix exposure, trusted approvals, CRA reporting and predictive models.</description></item>
 
-    <!-- SCHEDULED_RSS_START -->
+    <item><title>Geopolitical Supply Chain Risks · December 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-december-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-december-2026.html</guid><pubDate>Tue, 15 Dec 2026 17:18:00 +0100</pubDate><description>December supply chain briefing on selective Suez routing, diesel availability, strategic raw materials and EU export controls.</description></item>
+
     <item>
       <title>The Case for a Simpler Supply Chain Risk Platform</title>
       <link>https://gabrielhasik.com/case-for-simpler-supply-chain-risk-platform.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/case-for-simpler-supply-chain-risk-platform.html</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0100</pubDate>
       <description>Why supply chain risk teams need simpler tools that turn supplier data into action rather than more administrative burden.</description>
     </item>
 
@@ -42,7 +24,7 @@
       <title>Beyond Cybersecurity Ratings: Why the AI Investment Boom Is Creating a New Category of Third-Party Risk</title>
       <link>https://gabrielhasik.com/ai-investment-third-party-risk.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/ai-investment-third-party-risk.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0200</pubDate>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0100</pubDate>
       <description>How capital intensity, funding dependencies and shared infrastructure can change supplier resilience.</description>
     </item>
 
@@ -50,7 +32,7 @@
       <title>Designing a Lightweight TPRM Operating Model</title>
       <link>https://gabrielhasik.com/designing-lightweight-tprm-operating-model.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/designing-lightweight-tprm-operating-model.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0100</pubDate>
       <description>How to design a lightweight third-party risk operating model with clear roles, cadence, evidence, escalation, and reporting.</description>
     </item>
 
@@ -58,7 +40,7 @@
       <title>Beyond Cyber Ratings: How AI-Driven Supplier Restructuring Creates Hidden Operational Risks</title>
       <link>https://gabrielhasik.com/ai-driven-supplier-restructuring.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/ai-driven-supplier-restructuring.html</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0200</pubDate>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0100</pubDate>
       <description>Why organizational change at technology suppliers deserves the same scrutiny as technical vulnerabilities.</description>
     </item>
 
@@ -66,7 +48,7 @@
       <title>What DORA Teaches Everyone About ICT Third-Party Risk</title>
       <link>https://gabrielhasik.com/what-dora-teaches-about-ict-third-party-risk.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/what-dora-teaches-about-ict-third-party-risk.html</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0100</pubDate>
       <description>DORA is financial-sector regulation, but its approach to ICT third-party risk offers useful lessons for many organizations.</description>
     </item>
 
@@ -74,7 +56,7 @@
       <title>How to Turn Supplier Evidence Into Decision-Ready Risk Insights</title>
       <link>https://gabrielhasik.com/supplier-evidence-to-risk-insights.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/supplier-evidence-to-risk-insights.html</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
       <description>Supplier evidence is useful only when it helps decision-makers understand risk, gaps, ownership, and next actions.</description>
     </item>
 
@@ -82,15 +64,19 @@
       <title>The Five Workflows Every Supply Chain Risk Tool Should Support</title>
       <link>https://gabrielhasik.com/five-workflows-every-supply-chain-risk-tool-should-support.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/five-workflows-every-supply-chain-risk-tool-should-support.html</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0100</pubDate>
       <description>The five core workflows a practical TPRM and supply chain risk tool should support from day one.</description>
     </item>
+
+    <item><title>Third-Party Risk Intelligence Briefing - November 2026</title><link>https://gabrielhasik.com/tprm-briefing-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>Connected refrigeration, NetScaler vulnerabilities, AI-assisted attacks and supplier resilience.</description></item>
+
+    <item><title>Geopolitical Supply Chain Risks - November 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-november-2026.html</guid><pubDate>Sun, 15 Nov 2026 14:51:00 +0100</pubDate><description>China export control reprieve, Hormuz maritime risk and sanctions exposure.</description></item>
 
     <item>
       <title>From Spreadsheets to Workflow: Why TPRM Breaks at Scale</title>
       <link>https://gabrielhasik.com/from-spreadsheets-to-workflow-tprm-breaks-at-scale.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/from-spreadsheets-to-workflow-tprm-breaks-at-scale.html</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0100</pubDate>
       <description>Why spreadsheet-based TPRM breaks as supplier risk grows and how workflow changes the operating model.</description>
     </item>
 
@@ -98,7 +84,7 @@
       <title>Building a Third-Party Risk Register That People Actually Use</title>
       <link>https://gabrielhasik.com/third-party-risk-register-people-actually-use.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/third-party-risk-register-people-actually-use.html</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0100</pubDate>
       <description>How to build a third-party risk register that supports decisions instead of becoming another forgotten spreadsheet.</description>
     </item>
 
@@ -106,7 +92,7 @@
       <title>Contract Clauses Are Not a Control: How to Make Supplier Commitments Verifiable</title>
       <link>https://gabrielhasik.com/supplier-contract-clauses-are-not-a-control.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/supplier-contract-clauses-are-not-a-control.html</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0200</pubDate>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0100</pubDate>
       <description>Supplier contracts matter, but clauses only reduce risk when they are mapped to evidence, monitoring, and escalation.</description>
     </item>
 
@@ -117,6 +103,10 @@
       <pubDate>Mon, 19 Oct 2026 00:00:00 +0200</pubDate>
       <description>How to choose supplier risk signals that drive decisions instead of creating monitoring noise.</description>
     </item>
+
+    <item><title>Third-Party Risk Intelligence Briefing - October 2026</title><link>https://gabrielhasik.com/tprm-briefing-october-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-october-2026.html</guid><pubDate>Thu, 15 Oct 2026 09:00:00 +0200</pubDate><description>Refrigeration-controller attacks, NetScaler exploitation, partner continuity and CRA reporting follow-through.</description></item>
+
+    <item><title>Geopolitical Supply Chain Risks - October 2026</title><link>https://gabrielhasik.com/geopolitical-supply-chain-risks-october-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-october-2026.html</guid><pubDate>Thu, 15 Oct 2026 09:00:00 +0200</pubDate><description>Diesel availability, uneven trade growth, critical-material capacity and UK Iran sanctions follow-through.</description></item>
 
     <item>
       <title>How to Classify Critical Suppliers Without Overengineering It</title>
@@ -151,6 +141,22 @@
     </item>
 
     <item>
+      <title>Third-Party Risk Intelligence Briefing - September 2026</title>
+      <link>https://gabrielhasik.com/tprm-briefing-september-2026.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-september-2026.html</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0200</pubDate>
+      <description>CRA reporting, BGP-enabled update compromise, supplier API credentials, federated identity and cloud resilience, with practical control actions.</description>
+    </item>
+
+    <item>
+      <title>Geopolitical Supply Chain Risks - September 2026</title>
+      <link>https://gabrielhasik.com/geopolitical-supply-chain-risks-september-2026.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-september-2026.html</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0200</pubDate>
+      <description>Strait of Hormuz disruption, oil supply, UK Iran sanctions, trade momentum and rare-earth concentration translated into supply chain decisions.</description>
+    </item>
+
+    <item>
       <title>Why Supplier Risk Is a Data Problem Before It Is a Compliance Problem</title>
       <link>https://gabrielhasik.com/supplier-risk-is-a-data-problem.html</link>
       <guid isPermaLink="true">https://gabrielhasik.com/supplier-risk-is-a-data-problem.html</guid>
@@ -181,15 +187,6 @@
       <pubDate>Mon, 24 Aug 2026 00:00:00 +0200</pubDate>
       <description>A practical guide to building a third-party risk program that moves beyond questionnaires and creates real supplier risk governance.</description>
     </item>
-      <!-- SCHEDULED_RSS_END -->
-
-    <item>
-      <title>Cybersecurity Is Now a Board Problem - Personal Liability Under NIS2 and DORA</title>
-      <link>https://gabrielhasik.com/cybersecurity-board-problem-nis2-dora.html</link>
-      <guid isPermaLink="true">https://gabrielhasik.com/cybersecurity-board-problem-nis2-dora.html</guid>
-      <pubDate>Sat, 01 Aug 2026 00:00:00 +0200</pubDate>
-      <description>NIS2 and DORA move cybersecurity governance into the boardroom. Management teams need evidence that they understand cyber risk, supplier dependencies, resilience, and incident response.</description>
-    </item>
 
     <item>
       <title>Third-Party Risk Intelligence Briefing - June to August 2026</title>
@@ -205,6 +202,14 @@
       <guid isPermaLink="true">https://gabrielhasik.com/geopolitical-supply-chain-risks-june-august-2026.html</guid>
       <pubDate>Sat, 22 Aug 2026 00:00:00 +0200</pubDate>
       <description>Red Sea escalation, EU Russia sanctions, rare earth concentration, Arctic shipping, and supply chain bottlenecks.</description>
+    </item>
+
+    <item>
+      <title>Cybersecurity Is Now a Board Problem - Personal Liability Under NIS2 and DORA</title>
+      <link>https://gabrielhasik.com/cybersecurity-board-problem-nis2-dora.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/cybersecurity-board-problem-nis2-dora.html</guid>
+      <pubDate>Sat, 01 Aug 2026 00:00:00 +0200</pubDate>
+      <description>NIS2 and DORA move cybersecurity governance into the boardroom. Management teams need evidence that they understand cyber risk, supplier dependencies, resilience, and incident response.</description>
     </item>
 
     <item>
