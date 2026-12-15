@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A browser-only demo for evaluating stock coverage and alternate supply lead times."><title>Supply Disruption Calculator · Demo | Gabriel Hasik</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0e0e;color:#e5ded2;font:1rem/1.6 system-ui,sans-serif}main,nav,footer{max-width:72rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}a{color:#ffbd66}nav{display:flex;gap:1.5rem;flex-wrap:wrap;border-bottom:1px solid #393128}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem);margin:.5rem 0}h2{font-size:1.6rem}fieldset,.panel{min-width:0;background:#181614;border:1px solid #514331;border-radius:.5rem;margin:1.25rem 0;padding:1rem}legend,strong{color:#ffbd66}label{display:grid;gap:.3rem;align-content:start}input:not([type=checkbox]){width:100%;min-width:0}input,button{font:inherit;color:inherit;background:#211e1a;border:1px solid #81705b;border-radius:.3rem;padding:.5rem}input[type=checkbox]{accent-color:#ffbd66}button{cursor:pointer}button[type=submit]{background:#ffbd66;color:#15110c;border-color:#ffbd66;font-weight:bold}button:disabled{opacity:.55;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}.buttons{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.badge{display:inline-block;color:#ffbd66;border:1px solid #b18040;padding:.15rem .6rem;border-radius:.25rem;font-weight:bold;letter-spacing:.1em}.muted{color:#c5b9ab}table{width:100%;border-collapse:collapse;font-size:.95rem}caption{text-align:left;padding:.4rem 0}td,th{text-align:left;padding:.6rem;border-bottom:1px solid #554638;vertical-align:top}th{color:#ffbd66}.scroll{overflow:auto}#status{min-height:1.5rem}#alt-ok{display:block;margin-top:.7rem}:focus-visible{outline:2px solid #ffbd66;outline-offset:3px}footer{border-top:1px solid #393128}
+</style></head>
+<body><nav aria-label="Site"><a href="index.html">Gabriel Hasik</a><a href="tools.html">All tools</a><a href="monitoring.html">Monitoring</a></nav>
+<main><header><span class="badge">DEMO</span><h1>Supply Disruption Calculator</h1><p>Estimate how long stock can cover demand, compare recovery scenarios, and find the latest day you can decide to switch without losing coverage.</p><p class="muted">Runs in this browser without an account or uploads. Nothing is saved automatically. Use synthetic or non-sensitive figures. This is a planning aid, not a delivery forecast.</p></header>
+<noscript><p>Enable JavaScript to run the calculator locally.</p></noscript>
+<form id="inputs"><fieldset><legend>Stock and decision timing</legend><div class="grid">
+<label>Planning date <input id="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+<label>Usable stock at start of day <input id="stock" type="number" min="0" max="1000000000" step="1" required></label>
+<label>Demand per calendar day <input id="demand" type="number" min="1" max="1000000000" step="1" required></label>
+<label>Protected reserve (units) <input id="reserve" type="number" min="0" max="1000000000" step="1" required></label>
+<label>Days to approve and place alternate order <input id="prep" type="number" min="0" max="3650" step="1" required></label>
+</div></fieldset>
+<fieldset><legend>Primary supply · days from planning date</legend><div class="grid">
+<label>Fast recovery <input id="pf" type="number" min="0" max="3650" step="1" required></label>
+<label>Base recovery <input id="pb" type="number" min="0" max="3650" step="1" required></label>
+<label>Delayed recovery <input id="pd" type="number" min="0" max="3650" step="1" required></label>
+</div></fieldset>
+<fieldset><legend>Alternate supply · days after order</legend><div class="grid">
+<label>Fast delivery <input id="af" type="number" min="0" max="3650" step="1" required></label>
+<label>Base delivery <input id="ab" type="number" min="0" max="3650" step="1" required></label>
+<label>Delayed delivery <input id="ad" type="number" min="0" max="3650" step="1" required></label>
+</div><label id="alt-ok"><input id="verified" type="checkbox"> Alternate capacity and delivery window have been confirmed.</label><p class="muted">Leave unchecked to see the estimate as provisional, not an available fallback.</p></fieldset>
+<div class="buttons"><button type="submit">Calculate</button><button type="button" id="sample">Load synthetic scenario</button><button type="button" id="clear">Clear inputs</button></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="result" aria-labelledby="out-title" hidden><h2 id="out-title" tabindex="-1">Results</h2><p id="coverage"></p><p id="decision"></p><div class="scroll"><table><caption>Scenario comparison, assuming a decision today</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Primary supply</th><th scope="col">Alternate supply</th><th scope="col">Latest alternate decision</th></tr></thead><tbody id="rows"></tbody></table></div><div class="buttons"><button type="button" id="copy">Copy summary</button><button type="button" id="download">Download summary (.txt)</button></div></section>
+<section class="panel"><h2>How to read the result</h2><ul><li>The planning date is day 0. Demand is consumed once each calendar day. A replenishment at the start of a day arrives before that day’s demand. All quantities are whole units and use one consistent unit of measure.</li><li>Usable coverage excludes the protected reserve. The first shortfall date is the first day when remaining stock cannot meet a full day’s demand. The gap counts calendar days with any unmet demand, including a partial first day. Units at risk count only the uncovered part.</li><li>Alternate arrival = decision day + approval/order days + alternate delivery days. The latest decision date is the first shortfall date minus these two lead times. An earlier date than today means the no-gap window has already passed.</li><li>Each route is modelled on its own and assumes arrival restores supply at the start of the day. The tool does not combine partial shipments or verify quantities, route capacity, supplier readiness, pricing, weekends or holidays for you.</li></ul></section>
+</main><footer>Gabriel Hasik · <a href="tools.html">Back to tools</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const form=el('inputs'), status=el('status');
+const MS=86400000, fields=['stock','demand','reserve','prep','pf','pb','pd','af','ab','ad'];
+const scenarios=['Fast','Base','Delayed'];
+const dateAt=(anchor,days)=>new Date(anchor+days*MS).toISOString().slice(0,10);
+const fmt=new Intl.NumberFormat('en');
+let report='';
+function project(s){
+  const supply=Math.max(0,s.stock-s.reserve), full=Math.floor(supply/s.demand);
+  const route=days=>({days,gap:Math.max(0,days-full),units:Math.max(0,days*s.demand-supply)});
+  return {supply,full,rows:s.primary.map((p,i)=>({
+    name:scenarios[i],primary:route(p),alternate:route(s.prep+s.alt[i]),latest:full-s.prep-s.alt[i]
+  }))};
+}
+function invalidate(message=''){
+  report=''; el('result').hidden=true; status.textContent=message;
+}
+function render(){
+  invalidate();
+  if(!form.reportValidity())return;
+  const [stock,demand,reserve,prep,pf,pb,pd,af,ab,ad]=fields.map(k=>el(k).valueAsNumber);
+  if(reserve>stock){status.textContent='Protected reserve must not exceed usable stock.';el('reserve').focus();return;}
+  if(pf>pb||pb>pd||af>ab||ab>ad){status.textContent='Each route must have fast ≤ base ≤ delayed lead times.';el(pf>pb||pb>pd?'pf':'af').focus();return;}
+  const anchor=Date.parse(el('date').value+'T00:00:00Z');
+  if(!Number.isFinite(anchor))return;
+  const verified=el('verified').checked;
+  const {supply,full,rows}=project({stock,demand,reserve,prep,primary:[pf,pb,pd],alt:[af,ab,ad]});
+  const coverage=fmt.format(supply)+' units available above reserve. '+fmt.format(full)+' full days covered. First shortfall without replenishment: '+dateAt(anchor,full)+'.';
+  const base=rows[1], delayed=rows[2];
+  const timing=r=>dateAt(anchor,r.latest)+(r.latest<0?' (window passed)':r.latest===0?' (today)':'');
+  const decision=(verified?'Alternate marked confirmed. ':'Alternate not confirmed; treat dates as provisional. ')+'Latest decision: '+timing(base)+' (base), '+timing(delayed)+' (delayed).';
+  el('coverage').textContent=coverage;el('decision').textContent=decision;
+  const one=r=>'Arrives '+dateAt(anchor,r.days)+'; '+fmt.format(r.gap)+' shortfall days; '+fmt.format(r.units)+' units at risk';
+  el('rows').replaceChildren(...rows.map(r=>{
+    const tr=document.createElement('tr');
+    [r.name,one(r.primary),one(r.alternate),timing(r)].forEach((value,i)=>{
+      const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=value;tr.append(cell);
+    });return tr;
+  }));
+  report=['Supply Disruption Calculator — DEMO','Planning date '+el('date').value,
+    'Assumptions: stock '+stock+'; protected reserve '+reserve+'; daily demand '+demand+'; approval/order '+prep+' calendar days.',
+    'Primary arrival offsets: '+[pf,pb,pd].join('/')+' days; alternate delivery after order: '+[af,ab,ad].join('/')+' days.',
+    coverage,decision,...rows.map(r=>r.name+': primary '+one(r.primary)+'; alternate '+one(r.alternate)+'; latest decision '+timing(r)),
+    'One replenishment available at start of arrival day; constant demand and no partial deliveries.'].join('\n');
+  el('result').hidden=false; el('out-title').focus();status.textContent='Results calculated.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();render()});
+form.addEventListener('input',()=>{if(report)invalidate('Inputs changed. Calculate again for updated results.')});
+el('sample').addEventListener('click',()=>{
+  const vals={date:'2026-12-15',stock:1250,demand:100,reserve:200,prep:2,pf:8,pb:13,pd:18,af:4,ab:7,ad:11};
+  Object.entries(vals).forEach(([k,v])=>el(k).value=v);el('verified').checked=true;render();
+});
+el('clear').addEventListener('click',()=>{form.reset();invalidate('Inputs cleared.');el('date').focus();});
+el('copy').addEventListener('click',async()=>{
+  if(!report)return;
+  try {await navigator.clipboard.writeText(report);status.textContent='Summary copied.';}
+  catch {status.textContent='Clipboard unavailable. Download the summary instead.';}
+});
+el('download').addEventListener('click',()=>{
+  if(!report)return;
+  const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='supply-disruption-demo.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+</script></body></html>
