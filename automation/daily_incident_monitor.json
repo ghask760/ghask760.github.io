@@ -1,6 +1,92 @@
 {
   "days": [
     {
+      "date": "2026-12-16",
+      "generated_at": "2026-12-16T01:16:22+01:00",
+      "incidents": [
+        {
+          "title": "CVE-2026-123903: CISA flags exploited VMware vCenter flaw",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the Broadcom VMware vCenter Server improper-authentication vulnerability to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Security teams should prioritize exposed vCenter assets and check whether managed-service providers use the affected product.",
+          "hot_fix": [
+            "Inventory vCenter deployments",
+            "Prioritize remediation using vendor guidance",
+            "Ask relevant providers for remediation status"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CVE-2026-142119: CISA flags exploited ONLYOFFICE Workspace flaw",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the ONLYOFFICE Workspace insufficient-verification vulnerability to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Organizations and service providers using ONLYOFFICE Workspace should prioritize remediation; the alert does not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory ONLYOFFICE Workspace deployments",
+            "Prioritize remediation using vendor guidance",
+            "Confirm provider remediation status"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CVE-2026-127148: Schneider identifies products affected by CODESYS flaw",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA reports that a critical CODESYS Control runtime vulnerability affects multiple Schneider Electric products, including Modicon M241, M251 and M262. Schneider has provided remediation and mitigation guidance.",
+          "why_it_matters": "CISA warns that failure to mitigate could permit unauthenticated remote code execution and disrupt operations. OT teams should identify affected products and coordinate changes with their suppliers.",
+          "hot_fix": [
+            "Inventory affected Schneider products",
+            "Review product-specific remediation guidance",
+            "Coordinate mitigations with OT suppliers"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+              "evidence_origin": "CISA industrial control systems advisory on Schneider Electric products"
+            }
+          ]
+        },
+        {
+          "title": "CodeMeter Runtime vulnerabilities affect Siemens industrial products",
+          "category": "Software supply chain",
+          "severity": "Medium",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA reports that multiple vulnerabilities in WIBU Systems CodeMeter Runtime affect several Siemens industrial products. Siemens has released updates for several affected products and recommends updating.",
+          "why_it_matters": "Teams should check Siemens product versions for embedded CodeMeter exposure and coordinate updates with OT vendors.",
+          "hot_fix": [
+            "Inventory affected Siemens products and versions",
+            "Review available Siemens updates",
+            "Coordinate deployment with OT suppliers"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+              "evidence_origin": "CISA industrial control systems advisory on Siemens products using WIBU CodeMeter Runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "generated_at": "2026-12-15T07:21:27+01:00",
       "incidents": [
@@ -6706,8 +6792,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-15",
-    "finished_at": "2026-12-15T07:21:27+01:00",
+    "date": "2026-12-16",
+    "finished_at": "2026-12-16T01:16:22+01:00",
     "outcome": "published"
   }
 }
