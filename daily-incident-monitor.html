@@ -449,9 +449,9 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last published edition</strong>
-      <span id="last-updated">16 Dec 2026</span>
+      <span id="last-updated">17 Dec 2026</span>
     </div>
-    <div><strong>Last successful check</strong><span id="last-successful-check">16 Dec 2026, 01:16 CET · Published an edition</span></div>
+    <div><strong>Last successful check</strong><span id="last-successful-check">17 Dec 2026, 07:21 CET · Published an edition</span></div>
     <div class="status-cell">
       <strong>Cadence</strong>
       <span>Daily scan, published when source-confidence thresholds are met.</span>
@@ -483,6 +483,56 @@
     </section>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>17 Dec 2026</span>
+          <span>2 incidents</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>CISA adds 22 vulnerabilities to exploited catalog</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. The listed products include Zyxel firewalls, Apache Tomcat and Argo CD.</p>
+            <p><strong>Why it matters:</strong> Security and procurement teams should check both internal deployments and supplier-managed services for exposure. Catalog inclusion does not establish that any particular deployment was compromised.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory affected products</li>
+            <li>Prioritize applicable remediation</li>
+            <li>Verify remediation with service providers</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>Software supply chain</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>Schneider Electric products affected by Brotli decoder vulnerability</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA reports that a critical Google Brotli decompression library vulnerability affects third-party components used in Schneider Electric products. CISA says Schneider has identified potentially affected products and provided remediation and mitigation guidance.</p>
+            <p><strong>Why it matters:</strong> Teams responsible for industrial suppliers should check their product inventory and applicable guidance. Potential exploitation could disrupt operations or compromise affected systems; CISA does not confirm compromise of specific deployments.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Identify potentially affected Schneider products</li>
+            <li>Apply applicable vendor mitigations</li>
+            <li>Confirm remediation plans with suppliers</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>16 Dec 2026</span>
@@ -5735,104 +5785,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/google-fixes-actively-exploited-android-zero-day-on-pixel-devices/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/pixel-modem-zero-day-exploited-in-targeted-attacks/" rel="noopener" target="_blank">SecurityWeek</a> <a href="https://thehackernews.com/2026/09/google-patches-pixel-modem-flaw-amid.html" rel="noopener" target="_blank">The Hacker News</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>16 Sep 2026</span>
-          <span>4 incidents</span>
-        </div>
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>Data breach</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>CenterPoint Energy confirms customer data stolen after attacker leaks data</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> CenterPoint Energy disclosed a breach after an attacker leaked data allegedly stolen from the utility; the attacker claims 7.5 million customer records were taken per reporting.</p>
-            <p><strong>Why it matters:</strong> Large-scale customer data exposure affects vendor risk, regulatory notification obligations, and could enable targeted fraud against customers and partners; procurement and security teams must treat downstream customer-impact and contractual notification requirements as active risk items.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Engage incident response and legal to validate leak and scope</li>
-            <li>Inventory affected systems and isolate breached segments</li>
-            <li>Notify regulators/customers per legal counsel and contract terms</li>
-            <li>Initiate credential resets and monitor for fraud related to exposed records</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/centerpoint-energy-confirms-customer-data-stolen-in-cyberattack/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/texas-utility-centerpoint-energy-confirms-breach-after-hacker-leaks-data/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>Software supply chain</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>Critical Cisco Secure Email Gateway zero-day (CVE-2026-76461) exploited in the wild</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> Cisco warned of a critical vulnerability in AsyncOS for Cisco Secure Email Gateway that is being actively exploited to execute commands as root on affected appliances.</p>
-            <p><strong>Why it matters:</strong> Compromise of email security appliances provides high-value persistence and data access for attackers and can undermine enterprise email defenses; TPRM teams should treat affected appliance fleets and managed-provider instances as high priority for remediation and verification.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Apply Cisco vendor patch or mitigation immediately per advisory</li>
-            <li>Isolate or inspect exposed SEG appliances and review logs for indicators of compromise</li>
-            <li>Block suspicious inbound messages and harden email parsing controls</li>
-            <li>Verify backups and recovery processes for SEG appliances before restoration</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/new-cisco-secure-email-zero-day-exploited-to-execute-commands-as-root/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/09/cisco-secure-email-gateway-flaw.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.theregister.com/security/2026/09/15/cisco-email-security-boxes-can-be-rooted-by-an-email/5296604" rel="noopener" target="_blank">The Register</a></div>
-        </article>
-
-        <article class="incident-card severity-medium">
-          <div class="incident-meta">
-            <span>Medium</span>
-            <span>Data breach</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>Japan’s Digital Agency says VPN flaw exposed ~240–246K personnel records</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> Japan&#x27;s Digital Agency reported a breach tied to a VPN product vulnerability that may have exposed roughly 240,000–246,000 rows of personnel personal information belonging to government employees.</p>
-            <p><strong>Why it matters:</strong> Compromise of government personnel data raises privacy, insider-threat and credential risk for suppliers and contracted vendors; TPRM teams should treat supplier VPN/vpn-remote-access configurations and credential exposure as prioritized remediation items.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Patch or remove vulnerable VPN instances and apply vendor mitigations</li>
-            <li>Audit access logs and rotate credentials for impacted accounts</li>
-            <li>Notify affected personnel and coordinate with regulatory authorities</li>
-            <li>Assess contracted vendors for shared access and potential lateral exposure</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/japans-digital-agency-says-vpn-flaw-exposed-246-000-personnel-records/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/240000-hit-by-data-breach-at-japans-digital-agency/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-
-        <article class="incident-card severity-medium">
-          <div class="incident-meta">
-            <span>Medium</span>
-            <span>TPRM</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>BambooToken multi-platform malware uses MQTT for command-and-control</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> Researchers disclosed BambooToken, a malware family active since at least 2023 that controls Windows and Linux systems using the MQTT protocol as a communication channel; campaigns have targeted organizations across Asia and South America.</p>
-            <p><strong>Why it matters:</strong> Use of MQTT for C2 increases risk to vendors and partners that operate IoT, message-broker or managed-MQTT services; procurement and security teams should flag third-party systems that expose MQTT or broker access and verify vendor hardening and monitoring.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Hunt for unauthorized MQTT traffic and broker connections from endpoints</li>
-            <li>Block or segment external MQTT broker access where not required</li>
-            <li>Deploy detections for BambooToken behavior and review endpoint telemetry</li>
-            <li>Validate third-party/managed MQTT services&#x27; hardening and incident response readiness</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/bambootoken-malware-controls-windows-and-linux-systems-via-mqtt/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://thehackernews.com/2026/09/bambootoken-malware-uses-mqtt-to.html" rel="noopener" target="_blank">The Hacker News</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->

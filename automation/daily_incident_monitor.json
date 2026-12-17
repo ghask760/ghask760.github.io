@@ -1,6 +1,52 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "generated_at": "2026-12-17T07:21:30+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds 22 vulnerabilities to exploited catalog",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. The listed products include Zyxel firewalls, Apache Tomcat and Argo CD.",
+          "why_it_matters": "Security and procurement teams should check both internal deployments and supplier-managed services for exposure. Catalog inclusion does not establish that any particular deployment was compromised.",
+          "hot_fix": [
+            "Inventory affected products",
+            "Prioritize applicable remediation",
+            "Verify remediation with service providers"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA known-exploited vulnerabilities catalog update"
+            }
+          ]
+        },
+        {
+          "title": "Schneider Electric products affected by Brotli decoder vulnerability",
+          "category": "Software supply chain",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA reports that a critical Google Brotli decompression library vulnerability affects third-party components used in Schneider Electric products. CISA says Schneider has identified potentially affected products and provided remediation and mitigation guidance.",
+          "why_it_matters": "Teams responsible for industrial suppliers should check their product inventory and applicable guidance. Potential exploitation could disrupt operations or compromise affected systems; CISA does not confirm compromise of specific deployments.",
+          "hot_fix": [
+            "Identify potentially affected Schneider products",
+            "Apply applicable vendor mitigations",
+            "Confirm remediation plans with suppliers"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+              "evidence_origin": "CISA industrial control systems advisory reporting Schneider Electric product impact and guidance"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "generated_at": "2026-12-16T01:16:22+01:00",
       "incidents": [
@@ -6792,8 +6838,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-16",
-    "finished_at": "2026-12-16T01:16:22+01:00",
+    "date": "2026-12-17",
+    "finished_at": "2026-12-17T07:21:30+01:00",
     "outcome": "published"
   }
 }
