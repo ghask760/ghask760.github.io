@@ -5,8 +5,16 @@
     <link>https://gabrielhasik.com/</link>
     <description>Cybersecurity, third-party risk, supply chain security, AI governance, regulatory resilience, and monitoring briefings by Gabriel Hasik.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 17:18:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:21:51 +0100</lastBuildDate>
     <atom:link href="https://gabrielhasik.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Beyond Cyber Incidents: Why Critical Supplier Monitoring Must Include Physical Infrastructure and Regulatory Risk</title>
+      <link>https://gabrielhasik.com/physical-infrastructure-regulatory-supplier-risk.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/physical-infrastructure-regulatory-supplier-risk.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0100</pubDate>
+      <description>How physical infrastructure, jurisdiction and regulatory events translate into critical service disruption.</description>
+    </item>
 
     <item><title>Third-Party Risk Intelligence Briefing · December 2026</title><link>https://gabrielhasik.com/tprm-briefing-december-2026.html</link><guid isPermaLink="true">https://gabrielhasik.com/tprm-briefing-december-2026.html</guid><pubDate>Tue, 15 Dec 2026 17:18:00 +0100</pubDate><description>December TPRM briefing on supplier remediation, pre-fix exposure, trusted approvals, CRA reporting and predictive models.</description></item>
 
