@@ -1,6 +1,112 @@
 {
   "days": [
     {
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18T07:21:49+01:00",
+      "incidents": [
+        {
+          "title": "CISA flags active exploitation of PingAM CVE-2026-133146",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the Ping Identity PingAM vulnerability CVE-2026-133146 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Security teams should prioritize identifying affected deployments and asking relevant suppliers about remediation.",
+          "hot_fix": [
+            "Inventory PingAM deployments and suppliers",
+            "Prioritize remediation using vendor guidance",
+            "Review relevant systems for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA flags active exploitation of Barracuda ESG CVE-2026-151754",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added Barracuda Email Security Gateway OS command injection vulnerability CVE-2026-151754 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Organizations should establish whether they or their email security providers use the affected product and prioritize remediation.",
+          "hot_fix": [
+            "Inventory Barracuda ESG deployments and providers",
+            "Prioritize remediation using vendor guidance",
+            "Review relevant systems for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA flags active exploitation of Drupal Core CVE-2026-154269",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added Drupal Core missing authorization vulnerability CVE-2026-154269 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Teams should check both internally managed Drupal sites and sites operated by third parties.",
+          "hot_fix": [
+            "Inventory Drupal deployments and site operators",
+            "Prioritize remediation using vendor guidance",
+            "Review relevant sites for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "Crebri ERP CVE-2026-147536 has no fix planned",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA says an unauthenticated attacker can access password-reset tokens and take over user accounts in all versions of Crebri ERP. CISA reports that no fix is planned and that Crebri has not responded to requests to work on mitigation.",
+          "why_it_matters": "Customers depend on a supplier response to address an unpatched account-takeover risk.",
+          "hot_fix": [
+            "Identify Crebri ERP deployments and restrict access",
+            "Ask the supplier for mitigation and remediation plans",
+            "Review account-reset activity and continuity options"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+              "evidence_origin": "CISA industrial control systems advisory"
+            }
+          ]
+        },
+        {
+          "title": "LPD-503 CVE-2026-123793 has no available remediation",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA says an unauthenticated attacker can view and modify network and Modbus configuration through unprotected web interfaces on LPD-503 devices. CISA reports no remediation is available and that LPD-MAX has not responded to requests to work on mitigation.",
+          "why_it_matters": "Operators must manage an unpatched device configuration risk while seeking a supplier response.",
+          "hot_fix": [
+            "Inventory LPD-503 devices and restrict management access",
+            "Coordinate network isolation with operational teams",
+            "Ask the supplier for remediation and assess alternatives"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+              "evidence_origin": "CISA industrial control systems advisory"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "generated_at": "2026-12-17T07:21:30+01:00",
       "incidents": [
@@ -6838,8 +6944,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-17",
-    "finished_at": "2026-12-17T07:21:30+01:00",
+    "date": "2026-12-18",
+    "finished_at": "2026-12-18T07:21:49+01:00",
     "outcome": "published"
   }
 }
