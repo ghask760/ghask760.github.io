@@ -1,6 +1,52 @@
 {
   "days": [
     {
+      "date": "2026-12-19",
+      "generated_at": "2026-12-19T07:21:29+01:00",
+      "incidents": [
+        {
+          "title": "CISA flags eight exploited Mitel vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added eight Mitel vulnerabilities to its Known Exploited Vulnerabilities catalog: CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112 and CVE-2026-155117. CISA lists MiCollab for all eight and MiVoice for CVE-2026-146868.",
+          "why_it_matters": "Organizations should assess their own and suppliers’ exposure and prioritize remediation. Catalog inclusion does not confirm compromise of a particular deployment.",
+          "hot_fix": [
+            "Inventory affected Mitel deployments",
+            "Review vendor remediation guidance",
+            "Ask critical suppliers for remediation status"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA December 18 Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA flags two exploited Acronis Backup vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added Acronis Backup vulnerabilities CVE-2026-152070 and CVE-2026-152079 to its Known Exploited Vulnerabilities catalog.",
+          "why_it_matters": "Security teams should assess exposure in their backup estate and ask critical suppliers about remediation. Catalog inclusion does not confirm compromise of a particular deployment.",
+          "hot_fix": [
+            "Inventory Acronis Backup deployments",
+            "Review vendor remediation guidance",
+            "Request supplier remediation status"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA December 18 Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "generated_at": "2026-12-18T07:21:49+01:00",
       "incidents": [
@@ -6944,8 +6990,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-18",
-    "finished_at": "2026-12-18T07:21:49+01:00",
+    "date": "2026-12-19",
+    "finished_at": "2026-12-19T07:21:29+01:00",
     "outcome": "published"
   }
 }

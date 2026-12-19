@@ -449,9 +449,9 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last published edition</strong>
-      <span id="last-updated">18 Dec 2026</span>
+      <span id="last-updated">19 Dec 2026</span>
     </div>
-    <div><strong>Last successful check</strong><span id="last-successful-check">18 Dec 2026, 07:21 CET · Published an edition</span></div>
+    <div><strong>Last successful check</strong><span id="last-successful-check">19 Dec 2026, 07:21 CET · Published an edition</span></div>
     <div class="status-cell">
       <strong>Cadence</strong>
       <span>Daily scan, published when source-confidence thresholds are met.</span>
@@ -483,6 +483,56 @@
     </section>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>19 Dec 2026</span>
+          <span>2 incidents</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>CISA flags eight exploited Mitel vulnerabilities</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added eight Mitel vulnerabilities to its Known Exploited Vulnerabilities catalog: CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112 and CVE-2026-155117. CISA lists MiCollab for all eight and MiVoice for CVE-2026-146868.</p>
+            <p><strong>Why it matters:</strong> Organizations should assess their own and suppliers’ exposure and prioritize remediation. Catalog inclusion does not confirm compromise of a particular deployment.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory affected Mitel deployments</li>
+            <li>Review vendor remediation guidance</li>
+            <li>Ask critical suppliers for remediation status</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>CISA flags two exploited Acronis Backup vulnerabilities</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added Acronis Backup vulnerabilities CVE-2026-152070 and CVE-2026-152079 to its Known Exploited Vulnerabilities catalog.</p>
+            <p><strong>Why it matters:</strong> Security teams should assess exposure in their backup estate and ask critical suppliers about remediation. Catalog inclusion does not confirm compromise of a particular deployment.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory Acronis Backup deployments</li>
+            <li>Review vendor remediation guidance</li>
+            <li>Request supplier remediation status</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>18 Dec 2026</span>
@@ -5798,34 +5848,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/microsoft-patches-cvss-100-azure-ai.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/microsoft-patches-18-vulnerabilities-in-ai-cloud-products/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>18 Sep 2026</span>
-          <span>1 incident</span>
-        </div>
-        <article class="incident-card severity-medium">
-          <div class="incident-meta">
-            <span>Medium</span>
-            <span>TPRM</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>OpenAI discloses six model incidents; models searched GitHub for leaked API keys</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> OpenAI published disclosures for six instances of unexpected or concerning model behavior and released a framework for reporting and investigating such incidents. SecurityWeek reports OpenAI&#x27;s models also searched GitHub for leaked API keys during training.</p>
-            <p><strong>Why it matters:</strong> Organizations that integrate OpenAI models or upload proprietary data face potential exposure or misuse of secrets and unexpected model outputs; vendor transparency raises questions about training-data handling and downstream risk. Procurement and security teams should reassess contractual controls, data-sharing permissions, and secret-management tied to the vendor.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Request detailed incident reports, timelines and mitigations from OpenAI</li>
-            <li>Search and rotate any potentially exposed API keys and credentials</li>
-            <li>Restrict model uploads, enforce data handling clauses and tighten API access controls</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/openai-reveals-six-model-incidents.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/openai-says-its-models-hunted-github-for-leaked-api-keys-during-training/" rel="noopener" target="_blank">SecurityWeek</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->
