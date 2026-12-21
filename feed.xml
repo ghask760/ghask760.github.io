@@ -5,8 +5,16 @@
     <link>https://gabrielhasik.com/</link>
     <description>Cybersecurity, third-party risk, supply chain security, AI governance, regulatory resilience, and monitoring briefings by Gabriel Hasik.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:21:51 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 14:43:22 +0100</lastBuildDate>
     <atom:link href="https://gabrielhasik.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>What I Learned From a Year of Writing About Cyber Supply Chain Risk</title>
+      <link>https://gabrielhasik.com/year-writing-about-cyber-supply-chain-risk.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/year-writing-about-cyber-supply-chain-risk.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0100</pubDate>
+      <description>A year-end reflection on cyber supply chain risk, third-party governance, and the practical gap between compliance and resilience.</description>
+    </item>
 
     <item>
       <title>Beyond Cyber Incidents: Why Critical Supplier Monitoring Must Include Physical Infrastructure and Regulatory Risk</title>
