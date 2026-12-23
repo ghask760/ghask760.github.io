@@ -449,9 +449,9 @@
   <div class="status-strip">
     <div class="status-cell">
       <strong>Last published edition</strong>
-      <span id="last-updated">22 Dec 2026</span>
+      <span id="last-updated">23 Dec 2026</span>
     </div>
-    <div><strong>Last successful check</strong><span id="last-successful-check">22 Dec 2026, 07:21 CET · No qualifying items; empty edition published</span></div>
+    <div><strong>Last successful check</strong><span id="last-successful-check">23 Dec 2026, 07:21 CET · Published an edition</span></div>
     <div class="status-cell">
       <strong>Cadence</strong>
       <span>Daily scan, published when source-confidence thresholds are met.</span>
@@ -483,6 +483,56 @@
     </section>
     <div class="daily-feed">
       <!-- DAILY_INCIDENTS_START -->
+      <section class="daily-block">
+        <div class="day-heading">
+          <span>23 Dec 2026</span>
+          <span>2 incidents</span>
+        </div>
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>CISA adds ServiceNow CVE-2026-138442 to exploited vulnerabilities catalog</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added the ServiceNow AI Platform unsafe reflection vulnerability CVE-2026-138442 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.</p>
+            <p><strong>Why it matters:</strong> Security and vendor-risk teams should assess exposure and prioritize remediation. CISA’s listing does not establish compromise of other deployments.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Identify ServiceNow AI Platform usage</li>
+            <li>Confirm exposure and remediation guidance with ServiceNow</li>
+            <li>Prioritize remediation of affected assets</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+
+        <article class="incident-card severity-high">
+          <div class="incident-meta">
+            <span>High</span>
+            <span>TPRM</span>
+            <span>Includes primary evidence</span>
+          </div>
+          <h3>CISA adds Apple CVE-2026-145459 to exploited vulnerabilities catalog</h3>
+          <div class="incident-body">
+            <p><strong>What happened:</strong> CISA added the Apple iOS and iPadOS SQL injection vulnerability CVE-2026-145459 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.</p>
+            <p><strong>Why it matters:</strong> Teams managing Apple devices should prioritize assessment and remediation. CISA’s listing does not establish compromise of other devices.</p>
+            <div>
+              <strong>Hot fix:</strong>
+              <ol>
+            <li>Inventory managed iOS and iPadOS devices</li>
+            <li>Review Apple security updates</li>
+            <li>Prioritize remediation of affected devices</li>
+              </ol>
+            </div>
+          </div>
+          <div class="incident-sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA Cybersecurity Advisories</a></div>
+        </article>
+      </section>
+
       <section class="daily-block">
         <div class="day-heading">
           <span>22 Dec 2026</span>
@@ -5682,34 +5732,6 @@
             </div>
           </div>
           <div class="incident-sources">Sources: <a href="https://thehackernews.com/2026/09/malicious-npm-package-indexed-btree-hid.html" rel="noopener" target="_blank">The Hacker News</a> <a href="https://www.securityweek.com/malicious-b-tree-npm-package-accumulates-millions-of-downloads/" rel="noopener" target="_blank">SecurityWeek</a></div>
-        </article>
-      </section>
-
-      <section class="daily-block">
-        <div class="day-heading">
-          <span>22 Sep 2026</span>
-          <span>1 incident</span>
-        </div>
-        <article class="incident-card severity-high">
-          <div class="incident-meta">
-            <span>High</span>
-            <span>Software supply chain</span>
-            <span>Two-source corroborated</span>
-          </div>
-          <h3>CISA warns of active exploitation of three Linux kernel vulnerabilities</h3>
-          <div class="incident-body">
-            <p><strong>What happened:</strong> CISA alerted that threat actors are actively exploiting three Linux kernel flaws (one rated critical) that can be used for denial-of-service, memory disclosure, or memory modification on affected systems.</p>
-            <p><strong>Why it matters:</strong> Kernel-level exploitation can lead to full system compromise or widespread service disruption; organisations should treat this as a high-priority patching and detection task for Linux hosts in their environment and third-party stacks.</p>
-            <div>
-              <strong>Hot fix:</strong>
-              <ol>
-            <li>Apply vendor/kernel patches immediately where available</li>
-            <li>Isolate or restrict network exposure of vulnerable Linux hosts until patched</li>
-            <li>Deploy/enable IDS/EDR rules and monitor logs for exploitation indicators</li>
-              </ol>
-            </div>
-          </div>
-          <div class="incident-sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/cisa-alerts-of-active-exploitation-of-three-linux-kernel-flaws/" rel="noopener" target="_blank">BleepingComputer</a> <a href="https://www.securityweek.com/organizations-warned-of-3-exploited-linux-kernel-vulnerabilities/" rel="noopener" target="_blank">SecurityWeek</a></div>
         </article>
       </section>
       <!-- DAILY_INCIDENTS_END -->

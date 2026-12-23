@@ -1,6 +1,52 @@
 {
   "days": [
     {
+      "date": "2026-12-23",
+      "generated_at": "2026-12-23T07:21:16+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds ServiceNow CVE-2026-138442 to exploited vulnerabilities catalog",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the ServiceNow AI Platform unsafe reflection vulnerability CVE-2026-138442 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Security and vendor-risk teams should assess exposure and prioritize remediation. CISA’s listing does not establish compromise of other deployments.",
+          "hot_fix": [
+            "Identify ServiceNow AI Platform usage",
+            "Confirm exposure and remediation guidance with ServiceNow",
+            "Prioritize remediation of affected assets"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA adds Apple CVE-2026-145459 to exploited vulnerabilities catalog",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the Apple iOS and iPadOS SQL injection vulnerability CVE-2026-145459 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Teams managing Apple devices should prioritize assessment and remediation. CISA’s listing does not establish compromise of other devices.",
+          "hot_fix": [
+            "Inventory managed iOS and iPadOS devices",
+            "Review Apple security updates",
+            "Prioritize remediation of affected devices"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "generated_at": "2026-12-22T07:21:24+01:00",
       "incidents": []
@@ -7005,8 +7051,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-22",
-    "finished_at": "2026-12-22T07:21:24+01:00",
-    "outcome": "empty-edition"
+    "date": "2026-12-23",
+    "finished_at": "2026-12-23T07:21:16+01:00",
+    "outcome": "published"
   }
 }
