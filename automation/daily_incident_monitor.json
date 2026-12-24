@@ -1,6 +1,32 @@
 {
   "days": [
     {
+      "date": "2026-12-24",
+      "generated_at": "2026-12-24T07:21:09+01:00",
+      "incidents": [
+        {
+          "title": "CISA flags exploited Movable Type and CatDV Server vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added four vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation. They affect Six Apart Movable Type (CVE-2026-125615 and CVE-2026-144980) and Quantum CatDV Server (CVE-2026-156441 and CVE-2026-156442).",
+          "why_it_matters": "Security and vendor-risk teams should identify affected deployments and prioritize remediation. Reported exploitation does not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory affected products and vendor-managed deployments",
+            "Check vendor guidance and prioritize remediation",
+            "Review affected systems for signs of compromise"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities Catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "generated_at": "2026-12-23T07:21:16+01:00",
       "incidents": [
@@ -7051,8 +7077,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-23",
-    "finished_at": "2026-12-23T07:21:16+01:00",
+    "date": "2026-12-24",
+    "finished_at": "2026-12-24T07:21:09+01:00",
     "outcome": "published"
   }
 }
