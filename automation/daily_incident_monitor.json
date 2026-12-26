@@ -1,6 +1,11 @@
 {
   "days": [
     {
+      "date": "2026-12-26",
+      "generated_at": "2026-12-26T07:21:04+01:00",
+      "incidents": []
+    },
+    {
       "date": "2026-12-25",
       "generated_at": "2026-12-25T07:21:03+01:00",
       "incidents": []
@@ -7082,8 +7087,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-25",
-    "finished_at": "2026-12-25T07:21:03+01:00",
+    "date": "2026-12-26",
+    "finished_at": "2026-12-26T07:21:04+01:00",
     "outcome": "empty-edition"
   }
 }
