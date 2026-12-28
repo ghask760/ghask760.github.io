@@ -1,6 +1,32 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "generated_at": "2026-12-29T00:19:23+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds three actively exploited vulnerabilities to KEV",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added CVE-2026-139968 in Six Apart Movable Type, CVE-2026-152654 in SonicWall SMA1000 appliances, and CVE-2026-155261 in Rocket Terminal Emulator to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation.",
+          "why_it_matters": "Security and procurement teams should identify exposure in their own and suppliers’ environments. Reported exploitation does not establish compromise of other deployments.",
+          "hot_fix": [
+            "Inventory affected products and supplier dependencies",
+            "Prioritize remediation based on exposure",
+            "Request remediation status from relevant suppliers"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities Catalog update"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "generated_at": "2026-12-28T07:21:28+01:00",
       "incidents": []
@@ -7097,8 +7123,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-28",
-    "finished_at": "2026-12-28T07:21:28+01:00",
-    "outcome": "empty-edition"
+    "date": "2026-12-29",
+    "finished_at": "2026-12-29T00:19:23+01:00",
+    "outcome": "published"
   }
 }
