@@ -5,8 +5,16 @@
     <link>https://gabrielhasik.com/</link>
     <description>Cybersecurity, third-party risk, supply chain security, AI governance, regulatory resilience, and monitoring briefings by Gabriel Hasik.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 14:43:22 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 15:59:33 +0100</lastBuildDate>
     <atom:link href="https://gabrielhasik.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>TPRM in 2027: From Compliance Burden to Risk Intelligence</title>
+      <link>https://gabrielhasik.com/tprm-2027-compliance-burden-to-risk-intelligence.html</link>
+      <guid isPermaLink="true">https://gabrielhasik.com/tprm-2027-compliance-burden-to-risk-intelligence.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0100</pubDate>
+      <description>How third-party risk management can evolve in 2027 from compliance burden into supplier risk intelligence and decision support.</description>
+    </item>
 
     <item>
       <title>What I Learned From a Year of Writing About Cyber Supply Chain Risk</title>
