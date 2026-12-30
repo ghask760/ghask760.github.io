@@ -1,6 +1,32 @@
 {
   "days": [
     {
+      "date": "2026-12-30",
+      "generated_at": "2026-12-30T07:21:31+01:00",
+      "incidents": [
+        {
+          "title": "CISA adds four actively exploited vulnerabilities to KEV",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added four vulnerabilities to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation: CVE-2020-15175, CVE-2026-52728, CVE-2026-149358, and CVE-2026-161211.",
+          "why_it_matters": "Security and procurement teams should identify affected products in their own environments and among relevant suppliers. Exploitation reports do not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory affected GLPI, GenericObject, CAREL boss, and Nu.Validator deployments",
+            "Prioritize remediation using vendor guidance",
+            "Ask relevant suppliers about exposure and remediation"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA KEV catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "generated_at": "2026-12-29T00:19:23+01:00",
       "incidents": [
@@ -7123,8 +7149,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-29",
-    "finished_at": "2026-12-29T00:19:23+01:00",
+    "date": "2026-12-30",
+    "finished_at": "2026-12-30T07:21:31+01:00",
     "outcome": "published"
   }
 }
