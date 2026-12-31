@@ -1,6 +1,72 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "generated_at": "2026-12-31T07:21:21+01:00",
+      "incidents": [
+        {
+          "title": "CISA lists four exploited PaperCut vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added four PaperCut NG/MF vulnerabilities to its Known Exploited Vulnerabilities catalog: CVE-2026-94182, CVE-2026-160616, CVE-2026-160618 and CVE-2026-160619.",
+          "why_it_matters": "Organizations and their suppliers using PaperCut should prioritize exposure review and remediation. CISA’s listing does not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory PaperCut NG/MF deployments",
+            "Prioritize remediation using vendor guidance",
+            "Investigate exposed deployments for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA lists three exploited Trellix HX Console vulnerabilities",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105, affecting Trellix HX Console, to its Known Exploited Vulnerabilities catalog.",
+          "why_it_matters": "Security teams should assess their own and relevant suppliers’ deployments. The catalog listing does not confirm compromise of a particular deployment.",
+          "hot_fix": [
+            "Inventory Trellix HX Console deployments",
+            "Prioritize remediation using vendor guidance",
+            "Review deployments for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        },
+        {
+          "title": "CISA lists CVE-2026-149566 in VMware vCenter as exploited",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added CVE-2026-149566, an OS command injection vulnerability in Broadcom VMware vCenter, to its Known Exploited Vulnerabilities catalog.",
+          "why_it_matters": "Teams should prioritize review of vCenter deployments, including those operated by critical suppliers. The listing does not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory vCenter deployments",
+            "Prioritize remediation using vendor guidance",
+            "Review deployments for suspicious activity"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "generated_at": "2026-12-30T07:21:31+01:00",
       "incidents": [
@@ -7149,8 +7215,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-30",
-    "finished_at": "2026-12-30T07:21:31+01:00",
+    "date": "2026-12-31",
+    "finished_at": "2026-12-31T07:21:21+01:00",
     "outcome": "published"
   }
 }
