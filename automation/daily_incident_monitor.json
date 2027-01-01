@@ -1,6 +1,32 @@
 {
   "days": [
     {
+      "date": "2027-01-01",
+      "generated_at": "2027-01-01T07:21:21+01:00",
+      "incidents": [
+        {
+          "title": "CISA flags HaloPSA CVE-2026-160777 as exploited",
+          "category": "TPRM",
+          "severity": "High",
+          "confidence": "Includes primary evidence",
+          "what_happened": "CISA added the HaloPSA authentication bypass CVE-2026-160777 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+          "why_it_matters": "Security and vendor-risk teams should assess their own and suppliers’ exposure to HaloPSA. Reported exploitation does not establish compromise of every deployment.",
+          "hot_fix": [
+            "Inventory HaloPSA deployments and suppliers",
+            "Prioritize remediation of affected systems",
+            "Ask the vendor or service provider for remediation guidance"
+          ],
+          "sources": [
+            {
+              "name": "CISA Cybersecurity Advisories",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+              "evidence_origin": "CISA Known Exploited Vulnerabilities catalog alert"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "generated_at": "2026-12-31T07:21:21+01:00",
       "incidents": [
@@ -7215,8 +7241,8 @@
     }
   ],
   "last_successful_check": {
-    "date": "2026-12-31",
-    "finished_at": "2026-12-31T07:21:21+01:00",
+    "date": "2027-01-01",
+    "finished_at": "2027-01-01T07:21:21+01:00",
     "outcome": "published"
   }
 }
